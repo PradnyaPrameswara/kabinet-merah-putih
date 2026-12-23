@@ -90,12 +90,12 @@ export function MenuDrawer({ items, labels }: HeaderNavProps) {
         </Button>
       </SheetTrigger>
       <SheetContent closeLabel={labels.close} side="left" className="w-full overflow-y-auto sm:max-w-md">
-        <SheetHeader className="border-b p-6">
+        <SheetHeader className="p-6">
           <SheetTitle className="font-sans text-xl font-normal tracking-tight">{labels.brand}</SheetTitle>
           <SheetDescription>{labels.country}</SheetDescription>
         </SheetHeader>
         <nav aria-label={labels.mainNav} className="px-6 pb-8">
-          <ul className="divide-y">
+          <ul>
             {items.map((item) => (
               <li key={item.href} className="py-1">
                 <SheetClose asChild>

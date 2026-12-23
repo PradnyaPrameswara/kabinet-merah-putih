@@ -58,7 +58,7 @@ const priorities = defineCollection({
     order: z.number().int(),
     photo: reference("photos"),
     crop: z.enum(["top", "center"]),
-    morePhotos: z.array(reference("photos")),
+    cover: reference("photos"),
     tab: localized,
     heading: localized,
     summary: localized,

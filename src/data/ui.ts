@@ -49,7 +49,6 @@ const id = {
     title: "Berita & Pers",
     latest: "Terbaru",
     all: "Lihat semua dokumen",
-    read: "Baca selengkapnya",
     actions: "Kinerja & Aksi",
     actionsText: "Peraturan dan instruksi Presiden yang menjadi dasar kerja pemerintah.",
   },
@@ -75,11 +74,6 @@ const id = {
   palace: {
     title: "Istana Merdeka",
     text: "Dibangun mulai 1873 dan selesai pada 1879, Istana Merdeka menghadap Lapangan Merdeka di jantung Jakarta. Di halamannya, bendera Merah Putih dikibarkan setiap 17 Agustus.",
-    facts: [
-      { value: "1873", label: "pembangunan dimulai" },
-      { value: "1879", label: "bangunan selesai" },
-      { value: "17 Agustus", label: "upacara kemerdekaan tahunan" },
-    ],
   },
   gallery: {
     title: "Istana & Kebudayaan",
@@ -117,7 +111,6 @@ const id = {
     administration: {
       title: "Administrasi",
       text: "Presiden memegang kekuasaan pemerintahan menurut Undang-Undang Dasar. Dalam menjalankan tugasnya, Presiden dibantu oleh Wakil Presiden dan para menteri.",
-      jump: "Langsung ke",
       leadership: "Presiden & Wakil Presiden",
       cabinet: "Direktori Kabinet Merah Putih",
       asOf: "Susunan menurut pemberitaan 2 Oktober 2026. Jabatan yang diketahui berubah sesudahnya ditandai menunggu konfirmasi.",
@@ -131,15 +124,10 @@ const id = {
     news: {
       title: "Berita & Pers",
       text: "Siaran pers, pidato, kunjungan kerja, dan dokumen resmi.",
-      updated: "Diperbarui",
-      archive: "Arsip berita",
-      results: "Hasil pencarian",
     },
     actions: {
       title: "Kinerja & Aksi",
       text: "Register peraturan dan instruksi Presiden. Setiap entri bertaut ke dokumen sumber.",
-      total: "Regulasi dalam arsip",
-      period: "Tahun",
       year: "Saring menurut tahun",
       allYears: "Semua tahun",
       columns: { number: "Nomor", date: "Tanggal", title: "Tentang", type: "Jenis", source: "Sumber" },
@@ -149,13 +137,10 @@ const id = {
     priorities: {
       title: "Prioritas Nasional",
       statement: "Empat pilar bagi Indonesia yang mandiri dan sejahtera",
-      strip: "Daftar pilar",
-      highlights: "Pokok kebijakan",
       related: "Berita dan aksi terkait",
     },
     palace: {
       title: "Istana Merdeka",
-      kicker: "Jalan Medan Merdeka Utara, Jakarta",
       text: "Kediaman resmi dan tempat upacara kenegaraan Presiden Republik Indonesia, menghadap Lapangan Merdeka sejak abad ke-19.",
       history: "Lintasan sejarah",
       timeline: [
@@ -181,7 +166,6 @@ const id = {
     },
     gallery: {
       title: "Galeri",
-      kicker: "Arsip foto",
       count: "foto",
       filter: "Saring menurut kategori",
       categories: {
@@ -251,7 +235,6 @@ const en: UiStrings = {
     title: "News & Press",
     latest: "Latest",
     all: "View all documents",
-    read: "Read more",
     actions: "Presidential Actions",
     actionsText: "Presidential regulations and instructions that guide the government’s work.",
   },
@@ -277,11 +260,6 @@ const en: UiStrings = {
   palace: {
     title: "Merdeka Palace",
     text: "Begun in 1873 and completed in 1879, Merdeka Palace faces Merdeka Square in the heart of Jakarta. The national flag is raised on its grounds every 17 August.",
-    facts: [
-      { value: "1873", label: "construction began" },
-      { value: "1879", label: "building completed" },
-      { value: "17 August", label: "annual independence ceremony" },
-    ],
   },
   gallery: {
     title: "Palace & Culture",
@@ -318,7 +296,6 @@ const en: UiStrings = {
     administration: {
       title: "The Administration",
       text: "The President holds the power of government under the Constitution. In carrying out those duties, the President is assisted by the Vice President and the ministers.",
-      jump: "Jump to",
       leadership: "President & Vice President",
       cabinet: "Red and White Cabinet Directory",
       asOf: "Line-up as reported on 2 October 2026. Posts known to have changed since are marked as awaiting confirmation.",
@@ -332,15 +309,10 @@ const en: UiStrings = {
     news: {
       title: "News & Press",
       text: "Press releases, remarks, working visits and official documents.",
-      updated: "Updated",
-      archive: "News archive",
-      results: "Search results",
     },
     actions: {
       title: "Presidential Actions",
       text: "A register of presidential regulations and instructions. Every entry links to its source document.",
-      total: "Regulations on file",
-      period: "Years",
       year: "Filter by year",
       allYears: "All years",
       columns: { number: "Number", date: "Date", title: "Subject", type: "Type", source: "Source" },
@@ -350,13 +322,10 @@ const en: UiStrings = {
     priorities: {
       title: "National Priorities",
       statement: "Four pillars for a self-reliant and prosperous Indonesia",
-      strip: "List of pillars",
-      highlights: "Policy highlights",
       related: "Related news and actions",
     },
     palace: {
       title: "Merdeka Palace",
-      kicker: "Jalan Medan Merdeka Utara, Jakarta",
       text: "The official residence and ceremonial seat of the President of Indonesia, facing Merdeka Square since the nineteenth century.",
       history: "Through the years",
       timeline: [
@@ -382,7 +351,6 @@ const en: UiStrings = {
     },
     gallery: {
       title: "Gallery",
-      kicker: "Photo archive",
       count: "photos",
       filter: "Filter by category",
       categories: {

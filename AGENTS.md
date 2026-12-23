@@ -94,6 +94,7 @@ Headings get their authority from size and space. Do not make them bold. Use `ta
 - **Interface text** goes in `src/data/ui.ts` in both languages.
 - **Every page exists in both languages.** Indonesian is the source. Titles and summaries are `{ id, en }` pairs in frontmatter; the English body goes in `src/content/en/<collection>/<id>.md`. The build fails if one is missing. Build links with the path helpers (`pagePath`, `documentPath`, `leaderPath`, `creditsPath`, `homePath`), never by hand.
 - **The homepage shows a curated set.** `getDocuments()` returns only that set. A new document appears there unless its frontmatter has `homepage: false`; inner pages use `getAllDocuments()`.
+- **No photo appears twice on one page**, including closed tabs and filtered lists. Avoid repeating hero and feature photos across pages.
 - **Images** live in `src/assets/photos`, are registered in `src/content/photos.json`, and render through `Photo.astro` or `getImage`.
 - **In `.astro` files, do not use `asChild`.** Astro slots break it. Use `class={cn(buttonVariants(...), "...")}` on a link.
 - **Light theme only.** The `dark` variant is bound to a `.dark` class so that the OS setting has no effect. Keep it that way.
@@ -115,16 +116,18 @@ Measured on the reference at 1440 px. Compare against the live site before you c
 
 - [ ] **Utility bar:** slim, light, 32 px, small caps text.
 - [ ] **Header:** sticky. Menu on the left, emblem in the centre, search on the right (80 px row), then a hairline and a centred navigation row (44 px). Transparent with white text over the hero, solid after scrolling. The navigation row scrolls sideways on small screens.
-- [ ] **Hero:** full-bleed photo, full viewport height, runs under the header. Text sits at the bottom centre.
+- [ ] **Hero:** full-bleed photo, full viewport height, runs under the header (`overlayHeader`). Text sits at the bottom centre.
 - [ ] **Statement:** one reading column, 782 px maximum (`measure`).
-- [ ] **News and actions:** asymmetric 7/5 grid, lead story on the left, hairline-separated list on the right, action cards below.
+- [ ] **News and actions:** asymmetric 7/5 grid, lead story on the left, plain list on the right, three unboxed actions below.
 - [ ] **Administration:** two equal portraits, name, caps office line, short biography.
 - [ ] **Priorities:** centred caps tabs over a full-bleed image, 500 px high on desktop, details below.
 - [ ] **Briefing room:** navy band with centred title, search and filter tabs, then a 782 px list with `type | date` metadata.
 - [ ] **Gallery:** full-bleed asymmetric mosaic with 4 px gaps.
 - [ ] **Footer:** navy, link columns on the left, underlined newsletter field on the right, wordmark at the bottom.
 
-Shared character: centred section titles, square or 2 px corners, hairlines instead of shadows, wide margins.
+Shared character: centred section titles, square corners, no shadows, wide margins.
+
+**Lines and labels.** Separate sections with space, scale and surface (ivory, white, navy), never with a rule. A line is allowed only in these places: the header row, the active navigation item or tab, one divider between rows of the `/kinerja/` table, underlined form fields, and the short bar inside `DocumentMeta`. No boxed cards, double rules, decorative rules, statistic strips, or badges other than "Purwarupa". Do not stack a small label above a heading. Every document title is followed by one `DocumentMeta` line (`type | date`).
 
 | Colour | Token | Use |
 | --- | --- | --- |
@@ -134,18 +137,18 @@ Shared character: centred section titles, square or 2 px corners, hairlines inst
 | State gold `#B45309` / `#D4AF37` | `gold` / `gold-bright` | Sparse accents; the bright tone only on navy |
 | Hairline `#E5E7EB` | `border` | Dividers |
 
-The six menu pages each have their own composition. Do not give them a shared header, and do not reuse homepage sections on them. `PageTopper` is for article and credit pages only.
+The menu pages follow the matching pages of the reference. `PageTopper` (navy band, centred title) opens `/administrasi/`, `/galeri/`, articles and credits. `/berita/` and `/kinerja/` use the same band with search and filter tabs in it.
 
-| Page | Identity | Surface | Structure |
-| --- | --- | --- | --- |
-| `/administrasi/` | Government directory | Ivory, one navy band | Split header with jump links, tall portraits beside text on navy, sticky group bar, three-column bordered grid |
-| `/berita/` | Broadsheet | Ivory | Masthead with double rule, date and search, 2 + 1 column front page, archive with sticky filter sidebar |
-| `/kinerja/` | Official register | Compact navy banner, white toolbar | Mono statistics, sticky filter toolbar, a real `<table>` that stacks on small screens |
-| `/prioritas/` | Policy magazine | Navy and ivory alternate | Oversized centred statement, numbered strip, split chapters with a sticky left panel |
-| `/istana-merdeka/` | Heritage monograph | Stone hero, ivory | Framed panorama with an overlapping caption card, timeline spine, 70/30 spreads, bordered visitor panel |
-| `/galeri/` | Exhibition wall | White | Title with count, category tabs, wide feature frame, masonry columns with 4 px gaps, full-screen `Dialog` |
+| Page | Surface | Structure |
+| --- | --- | --- |
+| `/administrasi/` | Navy band, ivory, white directory | Square portrait beside name, office and short text; cabinet as an unlined three-column list |
+| `/berita/` | Navy band, ivory | Search and type tabs (`BriefingArchive`, shared with the homepage), one lead story, then a 782 px list. The lead story is hidden while a search or filter is active |
+| `/kinerja/` | Navy band, stone year tabs, ivory | A real `<table>` that stacks on small screens, one divider per row |
+| `/prioritas/` | Ivory | Centred statement, then per pillar a full-bleed photo (`cover`) with its heading and two text columns |
+| `/istana-merdeka/` | Photo hero under the header, ivory, white visitor section | Dated history list, alternating 7/5 photo and text, visitor information as plain text |
+| `/galeri/` | Navy band, ivory | Category tabs, two-column 3:2 grid with the two portraits paired, full-screen `Dialog` |
 
-Motion hooks in `animations.ts` for these pages: `data-enter` (first screen), `data-rule` (a line draws), `data-settle` (a photo settles in its frame), `data-cascade` (a dense group enters within 0.2 s). All run 0.35–0.5 s. Put them on Astro markup, not on elements that React renders.
+Motion hooks in `animations.ts` for these pages: `data-enter` (first screen), `data-settle` (a photo settles in its frame), `data-cascade` (a dense group enters within 0.2 s). All run 0.35–0.5 s. Put them on Astro markup, not on elements that React renders.
 
 Do not copy the reference's logo, photographs, wording or pop-ups. Site copy is formal, plain Indonesian.
 

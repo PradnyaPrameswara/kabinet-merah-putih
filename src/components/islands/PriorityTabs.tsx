@@ -59,11 +59,9 @@ export function PriorityTabs({ panels, label, sourceLabel }: PriorityTabsProps) 
           </div>
           <div className="container-page grid gap-10 py-14 lg:grid-cols-3 lg:gap-14 lg:py-16">
             <p className="text-lg leading-relaxed text-slate-700">{panel.summary}</p>
-            <ul className="divide-y border-y">
+            <ul className="list-disc space-y-2 pl-5 text-slate-700">
               {panel.points.map((point) => (
-                <li key={point} className="py-3">
-                  {point}
-                </li>
+                <li key={point}>{point}</li>
               ))}
             </ul>
             <dl className="grid grid-cols-2 gap-6">
@@ -75,7 +73,7 @@ export function PriorityTabs({ panels, label, sourceLabel }: PriorityTabsProps) 
                       {sourceLabel}
                     </a>
                   </dt>
-                  <dd className="text-3xl tracking-tight text-crimson tabular-nums">{metric.value}</dd>
+                  <dd className="font-serif text-item">{metric.value}</dd>
                 </div>
               ))}
             </dl>

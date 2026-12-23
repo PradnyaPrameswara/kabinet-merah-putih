@@ -61,9 +61,7 @@
       "fakta-swasembada-pangan",
       "inpres-9-2025"
     ],
-    "morePhotos": [
-      "sawah-jatiluwih"
-    ]
+    "cover": "panas-bumi"
   },
   {
     "id": "pertahanan",
@@ -125,10 +123,7 @@
       "ktt-asean-ke-49",
       "perpres-5-2025"
     ],
-    "morePhotos": [
-      "parade-tni",
-      "ktt-asean"
-    ]
+    "cover": "fregat-tni-al"
   },
   {
     "id": "ekonomi",
@@ -190,7 +185,7 @@
       "kerja-sama-indonesia-brasil",
       "perpres-12-2025"
     ],
-    "morePhotos": []
+    "cover": "pelabuhan-tanjung-priok"
   },
   {
     "id": "sdm",
@@ -251,6 +246,6 @@
       "sidang-kabinet-paripurna",
       "perpres-115-2025"
     ],
-    "morePhotos": []
+    "cover": "makan-bergizi"
   }
 ]

@@ -223,5 +223,104 @@
     "author": "Biro Pers, Media, dan Informasi Sekretariat Presiden Republik Indonesia",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Presiden,_Wapres,_mantan_Presiden_RI_serta_pimpinan_TNI_%26_Polri_dalam_HUT_ke-81_TNI_(2026).jpg"
+  },
+  {
+    "id": "istana-abad-19",
+    "src": "../assets/photos/istana-abad-19.jpg",
+    "alt": {
+      "id": "Istana di Koningsplein, Batavia, kini Istana Merdeka, sekitar 1880–1900",
+      "en": "The palace on Koningsplein, Batavia, now Merdeka Palace, about 1880–1900"
+    },
+    "author": "Nationaal Museum van Wereldculturen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-60013820,_Foto-_Het_paleis_van_de_gouverneur-generaal_aan_het_Koningsplein,_Batavia,_1880-1900.jpg"
+  },
+  {
+    "id": "surat-kepercayaan",
+    "src": "../assets/photos/surat-kepercayaan.jpg",
+    "alt": {
+      "id": "Duta Besar Amerika Serikat Sung Kim menyerahkan surat kepercayaan kepada Presiden Joko Widodo di Istana Merdeka, 21 Oktober 2020",
+      "en": "United States Ambassador Sung Kim presents his credentials to President Joko Widodo at Merdeka Palace, 21 October 2020"
+    },
+    "author": "U.S. Embassy, Jakarta from Jakarta, Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Duta_Besar_Baru_AS_Sung_Kim_Serahkan_Surat_Kepercayaan_Pada_Presiden_Jokowi_(50515049301).jpg",
+    "date": "2020-10-21"
+  },
+  {
+    "id": "pasukan-kehormatan",
+    "src": "../assets/photos/pasukan-kehormatan.jpg",
+    "alt": {
+      "id": "Pasukan kehormatan TNI Angkatan Udara di istana, 17 Agustus 2026",
+      "en": "The Indonesian Air Force honour guard at the palace, 17 August 2026"
+    },
+    "author": "TNI Angkatan Udara",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Pasukan_kehormatan_TNI_AU_di_Istana,_17_Agustus_2026.jpg",
+    "date": "2026-08-17"
+  },
+  {
+    "id": "upacara-kemerdekaan",
+    "src": "../assets/photos/upacara-kemerdekaan.jpg",
+    "alt": {
+      "id": "Upacara Hari Kemerdekaan di halaman Istana Merdeka, 17 Agustus 2021",
+      "en": "The Independence Day ceremony on the lawn of Merdeka Palace, 17 August 2021"
+    },
+    "author": "BPMI Sekretariat Presiden/Lukas",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Upacara_HUT_ke-76_RI_(02).jpg",
+    "date": "2021-08-17"
+  },
+  {
+    "id": "panas-bumi",
+    "src": "../assets/photos/panas-bumi.jpg",
+    "alt": {
+      "id": "Pembangkit listrik tenaga panas bumi di Sokoria, Ende, Nusa Tenggara Timur",
+      "en": "The geothermal power plant at Sokoria, Ende, East Nusa Tenggara"
+    },
+    "author": "Selisik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pembangkit_Listrik_Tenaga_Panas_Bumi_(PLTP)_di_Sokoria,_Ende,_NTT.jpg",
+    "date": "2019-11-28"
+  },
+  {
+    "id": "fregat-tni-al",
+    "src": "../assets/photos/fregat-tni-al.jpg",
+    "alt": {
+      "id": "Empat fregat kelas Ahmad Yani di Teluk Jakarta, 2 Oktober 2025",
+      "en": "Four Ahmad Yani-class frigates in Jakarta Bay, 2 October 2025"
+    },
+    "author": "Kementerian Pertahanan RI",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Presidential_Inspection_empat_Fregat_kelas_Ahmad_Yani,_2025.jpg",
+    "date": "2025-10-02"
+  },
+  {
+    "id": "pelabuhan-tanjung-priok",
+    "src": "../assets/photos/pelabuhan-tanjung-priok.jpg",
+    "alt": {
+      "id": "Terminal peti kemas Tanjung Priok, Jakarta, 2006",
+      "en": "The Tanjung Priok container terminal, Jakarta, 2006"
+    },
+    "author": "Niels Johannes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tanjung_Priok_container_terminal_2006.jpg",
+    "date": "2006-04-07"
+  },
+  {
+    "id": "makan-bergizi",
+    "src": "../assets/photos/makan-bergizi.jpg",
+    "alt": {
+      "id": "Penyaluran Makan Bergizi Gratis di sebuah SMP di Kota Yogyakarta, September 2025",
+      "en": "Free Nutritious Meals being distributed at a junior high school in Yogyakarta, September 2025"
+    },
+    "author": "Meniirtjakarintan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Penyaluran_Makan_Bergizi_Gratis.jpg",
+    "date": "2025-09-22"
   }
 ]

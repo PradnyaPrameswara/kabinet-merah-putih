@@ -10,8 +10,6 @@ interface Props {
   lang: Lang;
 }
 
-const HISTORY_SOURCE = "https://en.wikipedia.org/wiki/Merdeka_Palace";
-
 const VISIT_SOURCE =
   "https://www.owrite.id/cari-tahu/2026/04/21/mau-masuk-istana-negara-ini-cara-daftar-dan-syarat-lengkapnya/";
 
@@ -24,118 +22,103 @@ const entries = (await getCollection("palace")).sort((a, b) => a.data.order - b.
 const spreads = await Promise.all(
   entries.map(async ({ id, data }) => ({ id, data, caption: (await getPhoto(data.photo.id)).data.alt[lang] })),
 );
+
+const source = entries[0]?.data.source;
 ---
 
-<BaseLayout title={`${page.title} | ${ui.brand}`} description={page.text} lang={lang}>
-  <header class="bg-secondary pb-16 lg:pb-24">
-    <div class="container-wide pt-5 md:pt-10">
-      <div class="overflow-hidden border-8 border-card shadow-[0_0_0_1px_var(--color-border)] md:border-[1rem]">
-        <div data-settle>
-          <Photo
-            id="istana-merdeka-dekat"
-            lang={lang}
-            widths={[800, 1280, 1920]}
-            sizes="100vw"
-            priority
-            class="aspect-[4/3] w-full object-cover object-[50%_45%] md:aspect-[21/9]"
-          />
-        </div>
+<BaseLayout title={`${page.title} | ${ui.brand}`} description={page.text} lang={lang} overlayHeader>
+  <header
+    data-hero
+    class="relative isolate -mt-(--header-height) flex h-[80svh] min-h-[34rem] items-end overflow-hidden bg-primary text-white"
+  >
+    <div class="absolute inset-0 -z-20">
+      <div data-hero-image class="h-full">
+        <Photo
+          id="istana-merdeka-dekat"
+          lang={lang}
+          widths={[800, 1280, 1920]}
+          sizes="(max-aspect-ratio: 3/2) 120vh, 100vw"
+          priority
+          class="h-full w-full object-cover object-[50%_60%]"
+        />
       </div>
-      <div
-        data-enter
-        class="relative mx-4 -mt-16 border-t-2 border-gold bg-background p-7 md:mr-0 md:ml-auto md:-mt-28 md:w-[34rem] md:p-10 lg:mr-16"
-      >
-        <p class="caps text-gold">{page.kicker}</p>
-        <h1 class="mt-4 text-title lg:text-[4rem]">{page.title}</h1>
-        <p class="mt-4 text-lg leading-relaxed text-slate-700">{page.text}</p>
-      </div>
+    </div>
+    <div class="absolute inset-0 -z-10 bg-linear-to-t from-primary/90 via-primary/35 to-primary/60"></div>
+    <div class="container-page pb-14 text-center lg:pb-20">
+      <h1 data-hero-item class="text-display">{page.title}</h1>
+      <p data-hero-item class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">{page.text}</p>
     </div>
   </header>
 
-  <section class="container-wide py-20 lg:py-28">
-    <h2 class="text-headline">{page.history}</h2>
-    <div class="relative mt-12 lg:mt-16">
-      <span data-rule aria-hidden="true" class="absolute inset-x-0 top-[5px] hidden h-px bg-foreground lg:block"></span>
-      <span aria-hidden="true" class="absolute inset-y-0 left-[5px] w-px bg-foreground lg:hidden"></span>
-      <ol data-cascade class="grid gap-10 lg:grid-cols-5 lg:gap-8">
+  <section class="container-page py-20 lg:py-28">
+    <div class="measure">
+      <h2 data-reveal class="text-center text-title">{page.history}</h2>
+      <dl data-cascade class="mt-12 space-y-6 lg:mt-16">
         {
           page.timeline.map((event) => (
-            <li class="relative pl-10 lg:pt-10 lg:pl-0">
-              <span aria-hidden="true" class="absolute top-2 left-0 size-[11px] rotate-45 border border-foreground bg-background lg:top-0" />
-              <p class="font-mono text-2xl lg:text-3xl">{event.year}</p>
-              <p class="mt-3 max-w-64 leading-relaxed text-muted-foreground">{event.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-    <p class="mt-12 text-sm text-muted-foreground">
-      {ui.detail.source}:{" "}<a href={HISTORY_SOURCE} class="underline underline-offset-4">Wikipedia</a>
-    </p>
-  </section>
-
-  <div class="space-y-20 lg:space-y-32">
-    {
-      spreads.map(({ id, data, caption }, index) => (
-        <section
-          id={id}
-          class:list={[
-            "grid gap-8 lg:items-end lg:gap-12",
-            index % 2 === 0 ? "lg:grid-cols-[7fr_3fr] lg:pr-10" : "lg:grid-cols-[3fr_7fr] lg:pl-10",
-          ]}
-        >
-          <figure class:list={[index % 2 === 1 && "lg:order-last"]}>
-            <div class="overflow-hidden">
-              <div data-settle>
-                <Photo
-                  id={data.photo.id}
-                  lang={lang}
-                  widths={[640, 1200, 1920]}
-                  sizes="(min-width: 64rem) 70vw, 100vw"
-                  decorative
-                  class="aspect-[3/2] w-full object-cover lg:aspect-[16/9]"
-                />
-              </div>
-            </div>
-            <figcaption class="mt-3 px-5 text-sm text-muted-foreground md:px-10 lg:px-0">{caption}</figcaption>
-          </figure>
-          <div data-reveal class="px-5 md:px-10 lg:px-0 lg:pb-8">
-            <h2 class="text-headline">{data.title[lang]}</h2>
-            <div class="mt-5 space-y-4 leading-relaxed text-slate-700">
-              {data.paragraphs.map((paragraph) => (
-                <p>{paragraph[lang]}</p>
-              ))}
-            </div>
-            <p class="mt-5 text-sm text-muted-foreground">
-              {ui.detail.source}:{" "}
-              <a href={data.source.url} class="underline underline-offset-4">
-                {data.source.name}
-              </a>
-            </p>
-          </div>
-        </section>
-      ))
-    }
-  </div>
-
-  <section id="kunjungan" class="container-page py-20 lg:py-32">
-    <div data-reveal class="border border-foreground bg-card">
-      <div class="border-b border-foreground px-6 py-6 md:px-10 md:py-8">
-        <h2 class="text-headline">{page.visit.title}</h2>
-      </div>
-      <dl class="grid md:grid-cols-2">
-        {
-          page.visit.rows.map((row) => (
-            <div class="border-b px-6 py-6 md:px-10 md:odd:border-r">
-              <dt class="caps text-muted-foreground">{row.term}</dt>
-              <dd class="mt-3 text-lg leading-relaxed">{row.detail}</dd>
+            <div class="grid gap-1 text-lg leading-relaxed sm:grid-cols-[8rem_1fr]">
+              <dt class="font-mono text-base leading-[inherit] text-muted-foreground">{event.year}</dt>
+              <dd>{event.text}</dd>
             </div>
           ))
         }
       </dl>
-      <div class="flex flex-col gap-3 px-6 py-6 text-sm leading-relaxed md:flex-row md:items-baseline md:gap-6 md:px-10">
-        <p class="caps shrink-0 text-gold">{ui.prototype}</p>
-        <p>
+    </div>
+  </section>
+
+  <div class="container-page space-y-20 pb-20 lg:space-y-28 lg:pb-28">
+    {
+      spreads.map(({ id, data, caption }, index) => (
+        <section id={id} class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <figure data-reveal class:list={["lg:col-span-7", index % 2 === 1 && "lg:order-last"]}>
+            <Photo
+              id={data.photo.id}
+              lang={lang}
+              widths={[640, 960, 1600]}
+              sizes="(min-width: 64rem) 44rem, 100vw"
+              decorative
+              class="aspect-[3/2] w-full object-cover"
+            />
+            <figcaption class="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
+          </figure>
+          <div data-reveal class="lg:col-span-5">
+            <h2 class="text-headline">{data.title[lang]}</h2>
+            <div class="mt-5 space-y-4 text-lg leading-relaxed text-slate-700">
+              {data.paragraphs.map((paragraph) => (
+                <p>{paragraph[lang]}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+    {
+      source && (
+        <p class="text-center text-sm text-muted-foreground">
+          {ui.detail.source}:{" "}
+          <a href={source.url} class="underline underline-offset-4">
+            {source.name}
+          </a>
+        </p>
+      )
+    }
+  </div>
+
+  <section id="kunjungan" class="bg-card">
+    <div class="container-page py-20 lg:py-28">
+      <div class="measure">
+        <h2 data-reveal class="text-center text-title">{page.visit.title}</h2>
+        <dl class="mt-12 space-y-7 lg:mt-16">
+          {
+            page.visit.rows.map((row) => (
+              <div class="grid gap-1 text-lg leading-relaxed sm:grid-cols-[12rem_1fr]">
+                <dt class="text-muted-foreground">{row.term}</dt>
+                <dd>{row.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-12 text-sm leading-relaxed text-muted-foreground">
           {page.visit.notice}{" "}<a href={VISIT_SOURCE} class="underline underline-offset-4">{ui.detail.source}: Owrite</a>
         </p>
       </div>

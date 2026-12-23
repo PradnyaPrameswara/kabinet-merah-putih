@@ -1,19 +1,18 @@
 ---
-import { NewsDesk } from "@/components/islands/NewsDesk";
+import { DocumentMeta } from "@/components/DocumentMeta";
+import { BriefingArchive } from "@/components/islands/BriefingArchive";
 import Photo from "@/components/Photo.astro";
 import { CATEGORIES, CATEGORY_LABELS } from "@/data/categories";
 import { toDocumentItem } from "@/data/documentItems";
 import { getAllDocuments } from "@/data/documents";
-import { getPhoto, optimizePhoto } from "@/data/photos";
+import { getPhoto } from "@/data/photos";
 import { UI } from "@/data/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import type { DocumentItem, Lang } from "@/types";
+import type { Lang } from "@/types";
 
 interface Props {
   lang: Lang;
 }
-
-const LATEST_COUNT = 5;
 
 const { lang } = Astro.props;
 const ui = UI[lang];
@@ -26,73 +25,39 @@ if (!leadDocument?.data.photo) throw new Error("One document must be featured an
 
 const lead = toDocumentItem(leadDocument, lang);
 const leadPhoto = await getPhoto(leadDocument.data.photo.id);
-
-const items = await Promise.all(
-  documents.map(async (document): Promise<DocumentItem> => {
-    const item = toDocumentItem(document, lang);
-
-    if (!document.data.photo) return item;
-
-    const thumbnail = await optimizePhoto(await getPhoto(document.data.photo.id), lang, [240, 480]);
-
-    return { ...item, thumbnail };
-  }),
-);
-
-const latest = items.filter((item) => item.id !== lead.id).slice(0, LATEST_COUNT);
-const categories = CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value][lang] }));
+const items = documents.map((document) => toDocumentItem(document, lang));
+const filters = CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value][lang] }));
 ---
 
 <BaseLayout title={`${page.title} | ${ui.brand}`} description={page.text} lang={lang}>
-  <NewsDesk client:load items={items} categories={categories} labels={ui.archive} page={page}>
-    <div class="container-page grid gap-12 pt-8 lg:grid-cols-3 lg:gap-0">
-      <article data-enter class="group relative lg:col-span-2 lg:border-r lg:pr-10">
-        <div class="overflow-hidden">
-          <div data-settle>
-            <Photo
-              id={leadPhoto.id}
-              lang={lang}
-              widths={[640, 960, 1600]}
-              sizes="(min-width: 64rem) 50rem, 100vw"
-              priority
-              decorative
-              class="aspect-video w-full object-cover object-[50%_35%]"
-            />
-          </div>
-        </div>
-        <p class="mt-2 text-xs text-muted-foreground">{leadPhoto.data.alt[lang]}</p>
-        <h2 class="mt-5 text-title">
+  <BriefingArchive
+    client:load
+    items={items}
+    filters={filters}
+    labels={{ ...ui.archive, title: page.title }}
+    heading="h1"
+    leadId={lead.id}
+  >
+    <article class="group relative container-page grid gap-8 pt-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:pt-24">
+      <figure class="lg:col-span-7">
+        <Photo
+          id={leadPhoto.id}
+          lang={lang}
+          widths={[640, 960, 1600]}
+          sizes="(min-width: 64rem) 44rem, 100vw"
+          priority
+          decorative
+          class="aspect-[3/2] w-full object-cover object-[50%_35%]"
+        />
+        <figcaption class="mt-3 text-sm text-muted-foreground">{leadPhoto.data.alt[lang]}</figcaption>
+      </figure>
+      <div class="lg:col-span-5">
+        <h2 class="text-headline">
           <a href={lead.href} class="headline-link after:absolute after:inset-0">{lead.title}</a>
         </h2>
-        <p class="mt-4 text-lg leading-relaxed text-slate-700">{lead.summary}</p>
-        <p class="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
-          <span class="caps text-crimson">{lead.categoryLabel}</span>
-          <time datetime={lead.isoDate} class="font-mono text-xs">{lead.date}</time>
-        </p>
-      </article>
-
-      <aside data-enter class="lg:pl-10">
-        <h2 class="caps border-b-2 border-foreground pb-3">{ui.news.latest}</h2>
-        <ul class="divide-y">
-          {
-            latest.map((item) => (
-              <li class="group relative py-4">
-                <p class="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-                  <span class="caps text-[0.6875rem] text-crimson">{item.categoryLabel}</span>
-                  <time datetime={item.isoDate} class="font-mono">
-                    {item.date}
-                  </time>
-                </p>
-                <h3 class="mt-2 font-serif text-lg leading-snug">
-                  <a href={item.href} class="headline-link after:absolute after:inset-0">
-                    {item.title}
-                  </a>
-                </h3>
-              </li>
-            ))
-          }
-        </ul>
-      </aside>
-    </div>
-  </NewsDesk>
+        <DocumentMeta label={lead.categoryLabel} date={lead.date} isoDate={lead.isoDate} className="mt-4" />
+        <p class="mt-6 text-lg leading-relaxed text-slate-700">{lead.summary}</p>
+      </div>
+    </article>
+  </BriefingArchive>
 </BaseLayout>

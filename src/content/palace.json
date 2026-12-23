@@ -2,7 +2,7 @@
   {
     "id": "arsitektur",
     "order": 1,
-    "photo": "istana-merdeka",
+    "photo": "istana-abad-19",
     "title": {
       "id": "Arsitektur",
       "en": "Architecture"
@@ -25,7 +25,7 @@
   {
     "id": "ruang-kenegaraan",
     "order": 2,
-    "photo": "penandatanganan",
+    "photo": "surat-kepercayaan",
     "title": {
       "id": "Ruang kenegaraan",
       "en": "State rooms"
@@ -48,7 +48,7 @@
   {
     "id": "upacara",
     "order": 3,
-    "photo": "upacara-perpisahan",
+    "photo": "pasukan-kehormatan",
     "title": {
       "id": "Upacara kenegaraan",
       "en": "State ceremonies"

@@ -14,8 +14,8 @@ const { administration } = UI[lang];
 const leaders = (await getCollection("leaders")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="administrasi" class="border-t">
-  <div class="container-page py-20 lg:py-24">
+<section id="administrasi" class="bg-card">
+  <div class="container-page py-20 lg:py-28">
     <SectionHeading title={administration.title} text={administration.text} />
     <div class="grid gap-14 md:grid-cols-2 md:gap-8">
       {
@@ -31,7 +31,7 @@ const leaders = (await getCollection("leaders")).sort((a, b) => a.data.order - b
               />
             </div>
             <h3 class="mt-6 font-serif text-headline">{leader.data.name}</h3>
-            <p class="caps mt-2 text-crimson">{leader.data.office[lang]}</p>
+            <p class="caps mt-3 text-muted-foreground">{leader.data.office[lang]}</p>
             <p class="mt-5 max-w-prose text-lg leading-relaxed text-slate-700">{leader.data.summary[lang]}</p>
             <a
               href={leaderPath(leader.id, lang)}

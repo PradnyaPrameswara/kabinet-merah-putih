@@ -43,10 +43,14 @@ const languages: Lang[] = ["id", "en"];
 const currentPath = Astro.url.pathname;
 ---
 
+<div data-header-sentinel class="absolute top-0 h-32 w-px"></div>
 <header
   data-header
-  data-overlay={overlay ? "" : undefined}
-  class="group/header sticky top-0 z-40 bg-background text-foreground shadow-[0_1px_0_var(--color-border)] transition-[background-color,color,box-shadow] duration-200 ease-out data-overlay:bg-transparent data-overlay:text-white data-overlay:shadow-none"
+  data-at-top
+  class:list={[
+    "group/header sticky top-0 z-40 bg-background text-foreground shadow-[0_1px_0_var(--color-border)] transition-[background-color,color,box-shadow] duration-200 ease-out data-at-top:shadow-none",
+    overlay && "data-at-top:bg-transparent data-at-top:text-white",
+  ]}
 >
   <div class="container-wide grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-2">
     <div class="-ml-2">
@@ -86,7 +90,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <div class="container-wide h-11">
-    <div class="h-full border-t border-slate-300 group-data-overlay/header:border-white/60">
+    <div class:list={["h-full border-t border-slate-300", overlay && "group-data-at-top/header:border-white/60"]}>
       <div class="hidden h-full justify-center lg:flex">
         <DesktopNav client:load items={items} labels={labels} currentPath={currentPath} />
       </div>

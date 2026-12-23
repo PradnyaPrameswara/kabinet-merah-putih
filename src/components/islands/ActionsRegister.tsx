@@ -1,7 +1,10 @@
-import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
-import { ArrowUpRightIcon } from "lucide-react";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@ui-sdk/react/segmented-control";
+import { cn } from "cn";
 import { useMemo, useState, type ChangeEvent } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import type { UiStrings } from "@/data/ui";
 import type { DocumentItem, FilterOption } from "@/types";
@@ -14,33 +17,43 @@ interface ActionsRegisterProps {
   page: UiStrings["pages"]["actions"];
 }
 
-interface PillsProps {
+interface FilterTabsProps {
   label: string;
   options: FilterOption[];
   value: string;
   onChange: (value: string) => void;
+  className?: string;
+  itemClassName: string;
 }
 
 const ALL = "all";
 
-function Pills({ label, options, value, onChange }: PillsProps) {
+function FilterTabs({ label, options, value, onChange, className, itemClassName }: FilterTabsProps) {
   return (
-    <SegmentedControl
-      aria-label={label}
-      value={value}
-      onValueChange={(next) => onChange(next ?? ALL)}
-      className="flex w-max gap-1.5"
-    >
-      {options.map((option) => (
-        <SegmentedControlItem
-          key={option.value}
-          value={option.value}
-          className="flex min-h-10 cursor-pointer items-center rounded-sm border border-input px-3.5 text-sm whitespace-nowrap transition-colors duration-150 hover:bg-secondary data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
+    <div className="overflow-x-auto [scrollbar-width:none]">
+      <div className="mx-auto w-max px-5">
+        <SegmentedControl
+          aria-label={label}
+          value={value}
+          onValueChange={(next) => onChange(next ?? ALL)}
+          className={cn("filter-tabs", className)}
         >
-          <span className={/^\d+$/.test(option.value) ? "font-mono" : undefined}>{option.label}</span>
-        </SegmentedControlItem>
-      ))}
-    </SegmentedControl>
+          <SegmentedControlIndicator />
+          {options.map((option) => (
+            <SegmentedControlItem
+              key={option.value}
+              value={option.value}
+              className={cn(
+                "caps flex min-h-14 cursor-pointer items-center px-5 whitespace-nowrap transition-colors duration-150 xl:px-7",
+                itemClassName,
+              )}
+            >
+              {option.label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      </div>
+    </div>
   );
 }
 
@@ -64,93 +77,90 @@ export function ActionsRegister({ items, categories, years, labels, page }: Acti
 
   return (
     <div>
-      <div className="z-30 border-b bg-card lg:sticky lg:top-(--header-height)">
-        <div className="container-wide flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:gap-6">
-          <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
-            <Pills
-              label={labels.filter}
-              options={[{ value: ALL, label: labels.all }, ...categories]}
-              value={category}
-              onChange={setCategory}
-            />
-          </div>
-          <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0 lg:border-l lg:pl-6">
-            <Pills
-              label={page.year}
-              options={[{ value: ALL, label: page.allYears }, ...years.map((value) => ({ value, label: value }))]}
-              value={year}
-              onChange={setYear}
-            />
-          </div>
+      <div className="bg-state pt-16 text-white lg:pt-20">
+        <div className="container-page text-center">
+          <h1 className="text-title lg:text-[4rem]">{page.title}</h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-slate-300">{page.text}</p>
           <Input
             type="search"
             value={query}
             onChange={handleQuery}
             aria-label={page.search}
             placeholder={page.search}
-            className="h-10 text-base shadow-none lg:ml-auto lg:w-72"
+            className="mx-auto mt-10 h-16 max-w-[30rem] border-0 bg-slate-200 px-5 text-base text-foreground shadow-none placeholder:text-slate-600"
           />
-          <p aria-live="polite" className="text-sm whitespace-nowrap text-muted-foreground">
-            {visible.length} {labels.shown}
-          </p>
+        </div>
+        <div className="mt-10">
+          <FilterTabs
+            label={labels.filter}
+            options={[{ value: ALL, label: labels.all }, ...categories]}
+            value={category}
+            onChange={setCategory}
+            itemClassName="text-slate-300 hover:text-white data-checked:text-white"
+          />
         </div>
       </div>
+      <div className="bg-secondary">
+        <FilterTabs
+          label={page.year}
+          options={[{ value: ALL, label: page.allYears }, ...years.map((value) => ({ value, label: value }))]}
+          value={year}
+          onChange={setYear}
+          className="filter-tabs-light"
+          itemClassName="text-muted-foreground hover:text-foreground data-checked:text-foreground"
+        />
+      </div>
 
-      <div className="container-wide py-8 lg:py-12">
+      <div className="container-page py-16 lg:py-24">
+        <p aria-live="polite" className="sr-only">
+          {visible.length} {labels.shown}
+        </p>
         {visible.length === 0 ? (
-          <p className="py-16 text-lg text-muted-foreground">{page.empty}</p>
+          <p className="measure py-12 text-lg text-muted-foreground">{page.empty}</p>
         ) : (
           <table className="w-full border-collapse text-left max-md:block">
             <caption className="sr-only">{page.title}</caption>
             <thead className="max-md:sr-only">
-              <tr className="caps border-b-2 border-foreground text-muted-foreground">
-                <th scope="col" className="w-32 py-3 pr-4 font-medium">
+              <tr className="text-sm text-muted-foreground">
+                <th scope="col" className="w-32 pr-4 pb-4 font-normal">
                   {page.columns.number}
                 </th>
-                <th scope="col" className="w-48 py-3 pr-4 font-medium">
-                  {page.columns.date}
-                </th>
-                <th scope="col" className="py-3 pr-4 font-medium">
+                <th scope="col" className="pr-4 pb-4 font-normal">
                   {page.columns.title}
                 </th>
-                <th scope="col" className="w-52 py-3 pr-4 font-medium max-lg:w-28">
+                <th scope="col" className="w-44 pr-4 pb-4 font-normal">
                   {page.columns.type}
                 </th>
-                <th scope="col" className="w-36 py-3 text-right font-medium">
+                <th scope="col" className="w-44 pr-4 pb-4 font-normal">
+                  {page.columns.date}
+                </th>
+                <th scope="col" className="w-36 pb-4 font-normal">
                   {page.columns.source}
                 </th>
               </tr>
             </thead>
-            <tbody className="max-md:block max-md:border-t-2 max-md:border-foreground">
+            <tbody className="max-md:block">
               {visible.map((item) => (
                 <tr
                   key={item.id}
-                  className="border-b border-slate-300 align-baseline transition-colors duration-150 hover:bg-card max-md:grid max-md:grid-cols-[auto_1fr] max-md:items-center max-md:gap-x-4 max-md:gap-y-2 max-md:py-5"
+                  className="border-t align-baseline text-sm text-muted-foreground max-md:flex max-md:flex-wrap max-md:gap-x-4 max-md:gap-y-2 max-md:py-6 max-md:first:border-t-0 max-md:first:pt-0"
                 >
-                  <th scope="row" className="font-mono text-lg font-normal md:py-5 md:pr-4">
+                  <th scope="row" className="font-mono text-base font-normal text-foreground max-md:w-full md:py-6 md:pr-4">
                     {item.number}
                   </th>
-                  <td className="font-mono text-sm text-muted-foreground max-md:text-right md:pr-4">
-                    <time dateTime={item.isoDate}>{item.date}</time>
-                  </td>
-                  <td className="max-md:col-span-2 md:py-5 md:pr-8">
-                    <a href={item.href} className="headline-link font-serif text-item">
+                  <td className="max-md:w-full md:py-6 md:pr-10">
+                    <a href={item.href} className="headline-link font-serif text-item text-foreground">
                       {item.title.replace(/^[^:]+: /, "")}
                     </a>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+                    <p className="mt-1.5 text-base leading-relaxed">{item.summary}</p>
                   </td>
-                  <td className="md:pr-4">
-                    <Badge variant="secondary" className="shrink whitespace-normal">
-                      {item.categoryLabel}
-                    </Badge>
+                  <td className="max-md:py-2 md:pr-4">{item.categoryLabel}</td>
+                  <td className="max-md:py-2 md:pr-4">
+                    <time dateTime={item.isoDate}>{item.date}</time>
                   </td>
-                  <td className="text-right">
-                    <a
-                      href={item.sourceUrl}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-4"
-                    >
+                  <td>
+                    <a href={item.sourceUrl} className="inline-block py-2 text-foreground underline underline-offset-4">
                       {item.sourceName}
-                      <ArrowUpRightIcon aria-hidden="true" className="size-4" />
                       <span className="sr-only">: {item.title}</span>
                     </a>
                   </td>

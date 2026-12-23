@@ -8,7 +8,7 @@ export function initHeader(): void {
   if (!header || !sentinel) return;
 
   observer = new IntersectionObserver(([entry]) => {
-    header.toggleAttribute("data-overlay", entry?.isIntersecting ?? false);
+    header.toggleAttribute("data-at-top", entry?.isIntersecting ?? false);
   });
   observer.observe(sentinel);
 }
