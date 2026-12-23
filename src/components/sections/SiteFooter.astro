@@ -95,5 +95,29 @@ const columns: FooterColumn[] = [
         <p>{prototypeNote}</p>
       </div>
     </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        {footer.builtBy} <span class="text-white">Anak Agung Gede Pradnya Prameswara</span>
+      </p>
+      <nav aria-label={footer.builtBy} class="flex items-center gap-6">
+        <a
+          href="https://github.com/PradnyaPrameswara"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/pradnyaprameswara/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline"
+        >
+          LinkedIn
+        </a>
+      </nav>
+    </div>
   </div>
 </footer>

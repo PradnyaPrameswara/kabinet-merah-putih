@@ -100,6 +100,7 @@ const id = {
     officialSite: "Laman resmi Presiden",
     address: "Jalan Medan Merdeka Utara, Jakarta Pusat",
     rights: "Hak cipta © 2026 Istana Kepresidenan Republik Indonesia",
+    builtBy: "Purwarupa dibuat oleh",
   },
   newsletter: {
     title: "Kabar dari Istana",
@@ -300,6 +301,7 @@ const en: UiStrings = {
     officialSite: "The President’s official site",
     address: "Jalan Medan Merdeka Utara, Central Jakarta",
     rights: "Copyright © 2026 Presidential Palace of the Republic of Indonesia",
+    builtBy: "Prototype built by",
   },
   newsletter: {
     title: "News from the Palace",
