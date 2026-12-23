@@ -401,8 +401,28 @@ const en: UiStrings = {
 
 export const UI: Record<Lang, UiStrings> = { id, en };
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+export function withBase(path: string): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+
+  return `${BASE}${normalized}`;
+}
+
+export function stripBase(pathname: string): string {
+  if (!BASE) return pathname;
+
+  if (pathname === BASE) return "/";
+
+  if (pathname.startsWith(`${BASE}/`)) return pathname.slice(BASE.length);
+
+  return pathname;
+}
+
 export function localePath(path: string, lang: Lang): string {
-  return lang === "id" ? path : `/en${path}`;
+  const localized = lang === "id" ? path : `/en${path}`;
+
+  return withBase(localized);
 }
 
 export function homePath(lang: Lang): string {
