@@ -1,0 +1,1 @@
+President Prabowo Subianto chaired a meeting with Vice President Andi Amran Sulaiman and several ministers in Hambalang. The discussion covered the readiness of energy supplies ahead of Christmas and New Year.

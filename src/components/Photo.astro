@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, type CollectionEntry } from "astro:content";
+import type { Lang } from "@/types";
+
+interface Props {
+  id: CollectionEntry<"photos">["id"];
+  lang: Lang;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  priority?: boolean;
+  parallax?: boolean;
+  decorative?: boolean;
+}
+
+const { id, lang, widths, sizes, class: className, priority, parallax, decorative } = Astro.props;
+const photo = await getEntry("photos", id);
+
+if (!photo) throw new Error(`Unknown photo: ${id}`);
+---
+
+<Image
+  src={photo.data.src}
+  alt={decorative ? "" : photo.data.alt[lang]}
+  widths={widths}
+  sizes={sizes}
+  class={className}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : "auto"}
+  data-parallax={parallax ? "" : undefined}
+/>

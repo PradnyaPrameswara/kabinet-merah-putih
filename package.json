@@ -1,0 +1,44 @@
+{
+  "name": "kabinet-merah-putih",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "lint": "oxlint --deny-warnings",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource/geist-serif": "^5.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "astro": "^7.5.3",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.94.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@oxlint/plugins": "1.99.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "1.99.0",
+    "typescript": "^6.0.3"
+  }
+}

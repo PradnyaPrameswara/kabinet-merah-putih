@@ -1,0 +1,637 @@
+[
+  {
+    "id": "coordinating-01",
+    "group": "coordinating",
+    "order": 0,
+    "office": {
+      "id": "Politik dan Keamanan",
+      "en": "Political and Security Affairs"
+    },
+    "holder": "Dudung Abdurachman",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-02",
+    "group": "coordinating",
+    "order": 1,
+    "office": {
+      "id": "Hukum, HAM, Imigrasi, dan Pemasyarakatan",
+      "en": "Law, Human Rights, Immigration and Corrections"
+    },
+    "holder": "Yusril Ihza Mahendra",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-03",
+    "group": "coordinating",
+    "order": 2,
+    "office": {
+      "id": "Perekonomian",
+      "en": "Economic Affairs"
+    },
+    "holder": "Airlangga Hartarto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-04",
+    "group": "coordinating",
+    "order": 3,
+    "office": {
+      "id": "Pembangunan Manusia dan Kebudayaan",
+      "en": "Human Development and Culture"
+    },
+    "holder": "Sugiono",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-05",
+    "group": "coordinating",
+    "order": 4,
+    "office": {
+      "id": "Pemberdayaan Masyarakat",
+      "en": "Community Empowerment"
+    },
+    "holder": "Muhaimin Iskandar",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-06",
+    "group": "coordinating",
+    "order": 5,
+    "office": {
+      "id": "Infrastruktur dan Pembangunan Kewilayahan",
+      "en": "Infrastructure and Regional Development"
+    },
+    "holder": "Agus Harimurti Yudhoyono",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-07",
+    "group": "coordinating",
+    "order": 6,
+    "office": {
+      "id": "Pangan",
+      "en": "Food Affairs"
+    },
+    "holder": "Zulkifli Hasan",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "coordinating-08",
+    "group": "coordinating",
+    "order": 7,
+    "office": {
+      "id": "Hilirisasi dan Transisi Energi",
+      "en": "Downstream Industry and Energy Transition"
+    },
+    "holder": "Bahlil Lahadalia",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-01",
+    "group": "ministries",
+    "order": 0,
+    "office": {
+      "id": "Sekretariat Negara",
+      "en": "State Secretariat"
+    },
+    "holder": "Prasetyo Hadi",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-02",
+    "group": "ministries",
+    "order": 1,
+    "office": {
+      "id": "Dalam Negeri",
+      "en": "Home Affairs"
+    },
+    "holder": "Muhammad Tito Karnavian",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-03",
+    "group": "ministries",
+    "order": 2,
+    "office": {
+      "id": "Luar Negeri",
+      "en": "Foreign Affairs"
+    },
+    "holder": "Arrmanatha Christiawan Nasir",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-04",
+    "group": "ministries",
+    "order": 3,
+    "office": {
+      "id": "Pertahanan",
+      "en": "Defence"
+    },
+    "holder": "Sjafrie Sjamsoeddin",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-05",
+    "group": "ministries",
+    "order": 4,
+    "office": {
+      "id": "Agama",
+      "en": "Religious Affairs"
+    },
+    "holder": "Nasaruddin Umar",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-06",
+    "group": "ministries",
+    "order": 5,
+    "office": {
+      "id": "Hukum",
+      "en": "Law"
+    },
+    "holder": "Supratman Andi Agtas",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-07",
+    "group": "ministries",
+    "order": 6,
+    "office": {
+      "id": "Hak Asasi Manusia",
+      "en": "Human Rights"
+    },
+    "holder": "Natalius Pigai",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-08",
+    "group": "ministries",
+    "order": 7,
+    "office": {
+      "id": "Imigrasi dan Pemasyarakatan",
+      "en": "Immigration and Corrections"
+    },
+    "holder": "Agus Andrianto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-09",
+    "group": "ministries",
+    "order": 8,
+    "office": {
+      "id": "Keuangan",
+      "en": "Finance"
+    },
+    "holder": "Suahasil Nazara",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-10",
+    "group": "ministries",
+    "order": 9,
+    "office": {
+      "id": "Pendidikan Dasar dan Menengah",
+      "en": "Primary and Secondary Education"
+    },
+    "holder": "Abdul Mu’ti",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-11",
+    "group": "ministries",
+    "order": 10,
+    "office": {
+      "id": "Pendidikan Tinggi, Sains, dan Teknologi",
+      "en": "Higher Education, Science and Technology"
+    },
+    "holder": "Brian Yuliarto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-12",
+    "group": "ministries",
+    "order": 11,
+    "office": {
+      "id": "Kebudayaan",
+      "en": "Culture"
+    },
+    "holder": "Fadli Zon",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-13",
+    "group": "ministries",
+    "order": 12,
+    "office": {
+      "id": "Kesehatan",
+      "en": "Health"
+    },
+    "holder": "Budi Gunadi Sadikin",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-14",
+    "group": "ministries",
+    "order": 13,
+    "office": {
+      "id": "Sosial",
+      "en": "Social Affairs"
+    },
+    "holder": "Saifullah Yusuf",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-15",
+    "group": "ministries",
+    "order": 14,
+    "office": {
+      "id": "Ketenagakerjaan",
+      "en": "Manpower"
+    },
+    "holder": "Yassierli",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-16",
+    "group": "ministries",
+    "order": 15,
+    "office": {
+      "id": "Pelindungan Pekerja Migran Indonesia",
+      "en": "Protection of Indonesian Migrant Workers"
+    },
+    "holder": "Mukhtarudin",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-17",
+    "group": "ministries",
+    "order": 16,
+    "office": {
+      "id": "Perindustrian",
+      "en": "Industry"
+    },
+    "holder": "Muhammad Sarmuji",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-18",
+    "group": "ministries",
+    "order": 17,
+    "office": {
+      "id": "Perdagangan",
+      "en": "Trade"
+    },
+    "holder": "Budi Santoso",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-19",
+    "group": "ministries",
+    "order": 18,
+    "office": {
+      "id": "Energi dan Sumber Daya Mineral",
+      "en": "Energy and Mineral Resources"
+    },
+    "holder": "Bahlil Lahadalia",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-20",
+    "group": "ministries",
+    "order": 19,
+    "office": {
+      "id": "Pekerjaan Umum",
+      "en": "Public Works"
+    },
+    "holder": "Dody Hanggodo",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-21",
+    "group": "ministries",
+    "order": 20,
+    "office": {
+      "id": "Perumahan dan Kawasan Permukiman",
+      "en": "Housing and Settlements"
+    },
+    "holder": "Maruarar Sirait",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-22",
+    "group": "ministries",
+    "order": 21,
+    "office": {
+      "id": "Desa dan Pembangunan Daerah Tertinggal",
+      "en": "Villages and Disadvantaged Regions"
+    },
+    "holder": "Yandri Susanto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-23",
+    "group": "ministries",
+    "order": 22,
+    "office": {
+      "id": "Transmigrasi",
+      "en": "Transmigration"
+    },
+    "holder": "M. Iftitah S. Suryanagara",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-24",
+    "group": "ministries",
+    "order": 23,
+    "office": {
+      "id": "Perhubungan",
+      "en": "Transportation"
+    },
+    "holder": "Dudy Purwagandhi",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-25",
+    "group": "ministries",
+    "order": 24,
+    "office": {
+      "id": "Komunikasi dan Digital",
+      "en": "Communication and Digital Affairs"
+    },
+    "holder": "Meutya Viada Hafid",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-26",
+    "group": "ministries",
+    "order": 25,
+    "office": {
+      "id": "Pertanian",
+      "en": "Agriculture"
+    },
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-27",
+    "group": "ministries",
+    "order": 26,
+    "office": {
+      "id": "Kehutanan",
+      "en": "Forestry"
+    },
+    "holder": "Raja Juli Antoni",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-28",
+    "group": "ministries",
+    "order": 27,
+    "office": {
+      "id": "Kelautan dan Perikanan",
+      "en": "Marine Affairs and Fisheries"
+    },
+    "holder": "Sakti Wahyu Trenggono",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-29",
+    "group": "ministries",
+    "order": 28,
+    "office": {
+      "id": "Agraria dan Tata Ruang",
+      "en": "Agrarian Affairs and Spatial Planning"
+    },
+    "holder": "Nusron Wahid",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-30",
+    "group": "ministries",
+    "order": 29,
+    "office": {
+      "id": "Perencanaan Pembangunan Nasional",
+      "en": "National Development Planning"
+    },
+    "holder": "Rachmat Pambudy",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-31",
+    "group": "ministries",
+    "order": 30,
+    "office": {
+      "id": "Pendayagunaan Aparatur Negara dan Reformasi Birokrasi",
+      "en": "Administrative and Bureaucratic Reform"
+    },
+    "holder": "Rini Widyantini",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-32",
+    "group": "ministries",
+    "order": 31,
+    "office": {
+      "id": "Kependudukan dan Pembangunan Keluarga",
+      "en": "Population and Family Development"
+    },
+    "holder": "Wihaji",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-33",
+    "group": "ministries",
+    "order": 32,
+    "office": {
+      "id": "Lingkungan Hidup",
+      "en": "Environment"
+    },
+    "holder": "Mohammad Jumhur Hidayat",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-34",
+    "group": "ministries",
+    "order": 33,
+    "office": {
+      "id": "Investasi dan Hilirisasi",
+      "en": "Investment and Downstream Industry"
+    },
+    "holder": "Rosan Perkasa Roeslani",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-35",
+    "group": "ministries",
+    "order": 34,
+    "office": {
+      "id": "Koperasi",
+      "en": "Cooperatives"
+    },
+    "holder": "Ferry Joko Yuliantono",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-36",
+    "group": "ministries",
+    "order": 35,
+    "office": {
+      "id": "Usaha Mikro, Kecil, dan Menengah",
+      "en": "Micro, Small and Medium Enterprises"
+    },
+    "holder": "Maman Abdurrahman",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-37",
+    "group": "ministries",
+    "order": 36,
+    "office": {
+      "id": "Pariwisata",
+      "en": "Tourism"
+    },
+    "holder": "Widiyanti Putri Wardhana",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-38",
+    "group": "ministries",
+    "order": 37,
+    "office": {
+      "id": "Ekonomi Kreatif",
+      "en": "Creative Economy"
+    },
+    "holder": "Teuku Riefky Harsya",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-39",
+    "group": "ministries",
+    "order": 38,
+    "office": {
+      "id": "Pemberdayaan Perempuan dan Perlindungan Anak",
+      "en": "Women’s Empowerment and Child Protection"
+    },
+    "holder": "Arifatul Choiri Fauzi",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-40",
+    "group": "ministries",
+    "order": 39,
+    "office": {
+      "id": "Pemuda dan Olahraga",
+      "en": "Youth and Sports"
+    },
+    "holder": "Erick Thohir",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "ministries-41",
+    "group": "ministries",
+    "order": 40,
+    "office": {
+      "id": "Haji dan Umrah",
+      "en": "Hajj and Umrah"
+    },
+    "holder": "Mochamad Irfan Yusuf",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-01",
+    "group": "equivalent",
+    "order": 0,
+    "office": {
+      "id": "Sekretaris Kabinet",
+      "en": "Cabinet Secretary"
+    },
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-02",
+    "group": "equivalent",
+    "order": 1,
+    "office": {
+      "id": "Kepala Staf Kepresidenan",
+      "en": "Presidential Chief of Staff"
+    },
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-03",
+    "group": "equivalent",
+    "order": 2,
+    "office": {
+      "id": "Kepala Badan Komunikasi Pemerintah",
+      "en": "Head of the Government Communication Agency"
+    },
+    "holder": "Muhammad Qodari",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-04",
+    "group": "equivalent",
+    "order": 3,
+    "office": {
+      "id": "Ketua Dewan Ekonomi Nasional",
+      "en": "Chair of the National Economic Council"
+    },
+    "holder": "Luhut Binsar Pandjaitan",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-05",
+    "group": "equivalent",
+    "order": 4,
+    "office": {
+      "id": "Kepala Badan Gizi Nasional",
+      "en": "Head of the National Nutrition Agency"
+    },
+    "holder": "Sudaryono",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-06",
+    "group": "equivalent",
+    "order": 5,
+    "office": {
+      "id": "Jaksa Agung",
+      "en": "Attorney General"
+    },
+    "holder": "Sanitiar Burhanuddin",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-07",
+    "group": "equivalent",
+    "order": 6,
+    "office": {
+      "id": "Kepala Badan Intelijen Negara",
+      "en": "Head of the State Intelligence Agency"
+    },
+    "holder": "Muhammad Herindra",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-08",
+    "group": "equivalent",
+    "order": 7,
+    "office": {
+      "id": "Panglima Tentara Nasional Indonesia",
+      "en": "Commander of the National Armed Forces"
+    },
+    "holder": "Agus Subiyanto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  },
+  {
+    "id": "equivalent-09",
+    "group": "equivalent",
+    "order": 8,
+    "office": {
+      "id": "Kepala Kepolisian Negara Republik Indonesia",
+      "en": "Chief of the National Police"
+    },
+    "holder": "Suyudi Ario Seto",
+    "source": "https://www.beritasatu.com/nasional/3030906/susunan-terbaru-kabinet-prabowo-gibran-seusai-reshuffle-oktober-2026"
+  }
+]

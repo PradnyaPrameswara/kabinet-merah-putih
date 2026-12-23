@@ -1,0 +1,227 @@
+[
+  {
+    "id": "istana-merdeka",
+    "src": "../assets/photos/istana-merdeka.jpg",
+    "alt": {
+      "id": "Fasad Istana Merdeka, Jakarta",
+      "en": "The façade of Merdeka Palace, Jakarta"
+    },
+    "author": "BxHxTxCx (using album)",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Istana_Negara_(30139691680).jpg",
+    "date": "2016-09-11"
+  },
+  {
+    "id": "istana-merdeka-dekat",
+    "src": "../assets/photos/istana-merdeka-dekat.jpg",
+    "alt": {
+      "id": "Pilar dan lambang Garuda di muka Istana Merdeka",
+      "en": "Columns and the Garuda emblem at the front of Merdeka Palace"
+    },
+    "author": "Adisurahman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Istana-Merdeka.jpg",
+    "date": "2012-03-01"
+  },
+  {
+    "id": "istana-bogor",
+    "src": "../assets/photos/istana-bogor.jpg",
+    "alt": {
+      "id": "Istana Bogor dengan kubah emasnya",
+      "en": "Bogor Palace and its golden dome"
+    },
+    "author": "Nafisathallah",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Istana_Bogor_Wikinusantara_2024.jpg",
+    "date": "2024-05-02"
+  },
+  {
+    "id": "istana-garuda",
+    "src": "../assets/photos/istana-garuda.jpg",
+    "alt": {
+      "id": "Istana Garuda di Ibu Kota Nusantara",
+      "en": "Garuda Palace in the new capital, Nusantara"
+    },
+    "author": "Dianrana",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Istana_Garuda_IKN.png",
+    "date": "2025-06-10"
+  },
+  {
+    "id": "upacara-perpisahan",
+    "src": "../assets/photos/upacara-perpisahan.jpg",
+    "alt": {
+      "id": "Presiden Prabowo Subianto dan Joko Widodo pada upacara pelepasan di Istana Merdeka, 20 Oktober 2024",
+      "en": "President Prabowo Subianto and Joko Widodo at the farewell ceremony, Merdeka Palace, 20 October 2024"
+    },
+    "author": "Ministry of State Secretariat of the Republic of Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Prabowo_Subianto_Leads_the_Farewell_Ceremony_for_the_7th_President_of_the_Republic_of_Indonesia_Joko_Widodo_at_the_Merdeka_Palace.jpg",
+    "date": "2024-10-20"
+  },
+  {
+    "id": "jamuan-kenegaraan",
+    "src": "../assets/photos/jamuan-kenegaraan.jpg",
+    "alt": {
+      "id": "Jamuan kenegaraan bagi para pemimpin negara sahabat, 20 Oktober 2024",
+      "en": "State dinner for visiting leaders, 20 October 2024"
+    },
+    "author": "Ministry of State Secretariat of the Republic of Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Prabowo_Subianto_held_an_official_dinner_for_state_leaders_and_special_envoys_who_attended_the_inauguration_of_the_President_and_Vice_President_for_the_2024-2029_term.jpg",
+    "date": "2024-10-20"
+  },
+  {
+    "id": "keterangan-pers",
+    "src": "../assets/photos/keterangan-pers.jpg",
+    "alt": {
+      "id": "Presiden Prabowo Subianto memberikan keterangan pers tentang usulan dua calon wakil presiden, 23 November 2026",
+      "en": "President Prabowo Subianto briefs the press on his two vice-presidential nominees, 23 November 2026"
+    },
+    "author": "Bureau of Press, Media, and Information of the Presidential Secretariat (BPMI Setpres) of the Republic of Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:President_Prabowo,_Proposals_for_Two_Vice_Presidential_Candidates_Based_on_Achievement_and_Service.jpg",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "ktt-asean",
+    "src": "../assets/photos/ktt-asean.jpg",
+    "alt": {
+      "id": "Foto bersama para pemimpin pada pembukaan KTT ke-49 ASEAN, 15 November 2026",
+      "en": "Leaders’ family photo at the opening of the 49th ASEAN Summit, 15 November 2026"
+    },
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:15.11.2026_-_Opening_ceremony_of_the_49th_ASEAN_Summit.jpg",
+    "date": "2026-11-15"
+  },
+  {
+    "id": "wantimpres",
+    "src": "../assets/photos/wantimpres.jpg",
+    "alt": {
+      "id": "Pengangkatan anggota Dewan Pertimbangan Presiden di Istana Negara, 2026",
+      "en": "Appointment of the Presidential Advisory Council at the State Palace, 2026"
+    },
+    "author": "Biro Pers, Media dan Informasi Sekretariat President - Kementerian Sekretariat Negara",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Presiden_Prabowo_Angkat_26_Anggota_Wantimpres_di_Istana_Negara_(2026).jpg",
+    "date": "2026-10-02"
+  },
+  {
+    "id": "parade-tni",
+    "src": "../assets/photos/parade-tni.jpg",
+    "alt": {
+      "id": "Awak tank Leopard 2RI pada parade HUT ke-79 TNI, 2024",
+      "en": "A Leopard 2RI crew at the 79th TNI anniversary parade, 2024"
+    },
+    "author": "Zellthein",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Indonesian_Army_tank_crew_waving_from_a_Leopard_2RI_during_the_79th_TNI_Anniversary_parade_(2024).jpg",
+    "date": "2024-10-05"
+  },
+  {
+    "id": "penandatanganan",
+    "src": "../assets/photos/penandatanganan.jpg",
+    "alt": {
+      "id": "Pertukaran dokumen kerja sama Indonesia–Brasil di Istana Merdeka, 23 Oktober 2025",
+      "en": "Exchange of Indonesia–Brazil agreements at Merdeka Palace, 23 October 2025"
+    },
+    "author": "Lula Oficial",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:23.10.2025_%E2%80%93_Cerim%C3%B4nia_de_assinatura_de_atos_(54873218277).jpg",
+    "date": "2025-10-23"
+  },
+  {
+    "id": "sawah-jatiluwih",
+    "src": "../assets/photos/sawah-jatiluwih.jpg",
+    "alt": {
+      "id": "Hamparan sawah Jatiluwih, Bali",
+      "en": "Rice terraces at Jatiluwih, Bali"
+    },
+    "author": "Paxson Woelber",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rice_fields_at_Jatiluwih._Bali,_Indonesia.JPG",
+    "date": "2014-08-28"
+  },
+  {
+    "id": "panen-padi",
+    "src": "../assets/photos/panen-padi.jpg",
+    "alt": {
+      "id": "Petani memanen padi di Kampung Rawa",
+      "en": "A farmer harvesting rice in Kampung Rawa"
+    },
+    "author": "Crisco 1492",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Farmer_harvesting_rice,_Kampung_Rawa_2014-06-20.jpg",
+    "date": "2014-06-20"
+  },
+  {
+    "id": "anak-sekolah",
+    "src": "../assets/photos/anak-sekolah.jpg",
+    "alt": {
+      "id": "Anak-anak taman kanak-kanak berbaris di Candi Prambanan",
+      "en": "Kindergarten children marching at Prambanan Temple"
+    },
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indonesian_children_Prambanan_Temple_excursion.JPG",
+    "date": "2011-01-29"
+  },
+  {
+    "id": "pergantian-jaga",
+    "src": "../assets/photos/pergantian-jaga.jpg",
+    "alt": {
+      "id": "Pergantian jaga di depan Istana Merdeka",
+      "en": "Changing of the guard at Merdeka Palace"
+    },
+    "author": "Gunkarta Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Merdeka_Palace_Changing_Guard_2.jpg",
+    "date": "2010-05-23"
+  },
+  {
+    "id": "prabowo-subianto",
+    "src": "../assets/photos/prabowo-subianto.jpg",
+    "alt": {
+      "id": "Potret resmi Presiden Prabowo Subianto",
+      "en": "Official portrait of President Prabowo Subianto"
+    },
+    "author": "Darwis Triadi & Ministry of State Secretariat",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Prabowo_Subianto_2024_official_portrait.jpg",
+    "date": "2024-10-20"
+  },
+  {
+    "id": "amran-sulaiman",
+    "src": "../assets/photos/amran-sulaiman.jpg",
+    "alt": {
+      "id": "Potret resmi Wakil Presiden Andi Amran Sulaiman",
+      "en": "Official portrait of Vice President Andi Amran Sulaiman"
+    },
+    "author": "Secretariat of the Vice President of Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Andi_Amran_Sulaiman_2026_official_portrait.jpg",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "hut-tni",
+    "src": "../assets/photos/hut-tni.jpg",
+    "alt": {
+      "id": "Peringatan HUT ke-81 TNI, 5 Oktober 2026",
+      "en": "The 81st TNI anniversary, 5 October 2026"
+    },
+    "author": "Biro Pers, Media, dan Informasi Sekretariat Presiden Republik Indonesia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Presiden,_Wapres,_mantan_Presiden_RI_serta_pimpinan_TNI_%26_Polri_dalam_HUT_ke-81_TNI_(2026).jpg"
+  }
+]

@@ -1,0 +1,256 @@
+[
+  {
+    "id": "pangan-energi",
+    "order": 1,
+    "photo": "panen-padi",
+    "tab": {
+      "id": "Ketahanan Pangan & Energi",
+      "en": "Food & Energy Security"
+    },
+    "heading": {
+      "id": "Pangan dari tanah sendiri, energi yang selalu tersedia",
+      "en": "Food from our own soil, energy that stays on"
+    },
+    "summary": {
+      "id": "Swasembada pangan menjadi dasar kemandirian bangsa. Pemerintah memperkuat petani, cadangan nasional, dan distribusi hingga ke desa.",
+      "en": "Food self-sufficiency underpins national independence. The government is strengthening farmers, national reserves and distribution down to the village."
+    },
+    "points": [
+      {
+        "id": "Peningkatan produksi dan pendapatan petani",
+        "en": "Higher output and farmer incomes"
+      },
+      {
+        "id": "Penguatan cadangan pangan pemerintah",
+        "en": "Stronger government food reserves"
+      },
+      {
+        "id": "Kesiapan pasokan energi nasional",
+        "en": "Reliable national energy supply"
+      }
+    ],
+    "metrics": [
+      {
+        "value": {
+          "id": "8",
+          "en": "8"
+        },
+        "label": {
+          "id": "komoditas dinyatakan swasembada",
+          "en": "commodities declared self-sufficient"
+        },
+        "sourceUrl": "https://presidenri.go.id/siaran-pers/dua-tahun-kabinet-merah-putih-presiden-prabowo-paparkan-capaian-dari-pangan-hingga-investasi/"
+      },
+      {
+        "value": {
+          "id": "80.000",
+          "en": "80,000"
+        },
+        "label": {
+          "id": "koperasi desa menjadi sasaran",
+          "en": "village cooperatives targeted"
+        },
+        "sourceUrl": "https://peraturan.bpk.go.id/Details/316750/inpres-no-9-tahun-2025"
+      }
+    ],
+    "crop": "center",
+    "related": [
+      "perpres-14-2026",
+      "perpres-4-2026",
+      "pasokan-energi-nataru",
+      "fakta-swasembada-pangan",
+      "inpres-9-2025"
+    ],
+    "morePhotos": [
+      "sawah-jatiluwih"
+    ]
+  },
+  {
+    "id": "pertahanan",
+    "order": 2,
+    "photo": "hut-tni",
+    "tab": {
+      "id": "Pertahanan & Kedaulatan",
+      "en": "Defence & Sovereignty"
+    },
+    "heading": {
+      "id": "Menjaga setiap jengkal tanah air",
+      "en": "Guarding every inch of the homeland"
+    },
+    "summary": {
+      "id": "Kedaulatan dijaga melalui pertahanan yang tangguh serta penegakan hak negara atas hutan, laut, dan sumber daya alam.",
+      "en": "Sovereignty rests on capable defence and on upholding the state’s rights over forests, seas and natural resources."
+    },
+    "points": [
+      {
+        "id": "Modernisasi alat utama sistem senjata",
+        "en": "Modernised defence equipment"
+      },
+      {
+        "id": "Penertiban kawasan hutan",
+        "en": "Enforcement in forest areas"
+      },
+      {
+        "id": "Diplomasi aktif di kawasan",
+        "en": "Active regional diplomacy"
+      }
+    ],
+    "metrics": [
+      {
+        "value": {
+          "id": "445 ribu ha",
+          "en": "445,000 ha"
+        },
+        "label": {
+          "id": "kawasan hutan dikuasai kembali",
+          "en": "of forest land reclaimed"
+        },
+        "sourceUrl": "https://presidenri.go.id/foto/presiden-prabowo-saksikan-penyelamatan-keuangan-negara-rp2397-triliun-dan-kuasai-kembali-445-ribu-hektare-kawasan-hutan/"
+      },
+      {
+        "value": {
+          "id": "Rp23,97 T",
+          "en": "Rp23.97 tn"
+        },
+        "label": {
+          "id": "denda dan keuangan negara diserahkan",
+          "en": "in fines and state funds handed over"
+        },
+        "sourceUrl": "https://presidenri.go.id/foto/presiden-prabowo-saksikan-penyelamatan-keuangan-negara-rp2397-triliun-dan-kuasai-kembali-445-ribu-hektare-kawasan-hutan/"
+      }
+    ],
+    "crop": "center",
+    "related": [
+      "pengembalian-kawasan-hutan",
+      "ktt-asean-ke-49",
+      "perpres-5-2025"
+    ],
+    "morePhotos": [
+      "parade-tni",
+      "ktt-asean"
+    ]
+  },
+  {
+    "id": "ekonomi",
+    "order": 3,
+    "photo": "penandatanganan",
+    "tab": {
+      "id": "Ekonomi & Hilirisasi",
+      "en": "Economy & Downstreaming"
+    },
+    "heading": {
+      "id": "Nilai tambah tinggal di dalam negeri",
+      "en": "Keeping added value at home"
+    },
+    "summary": {
+      "id": "Hilirisasi mengolah kekayaan alam di dalam negeri, menarik investasi, dan membuka lapangan kerja yang layak.",
+      "en": "Downstream industry processes natural wealth at home, attracts investment and opens decent jobs."
+    },
+    "points": [
+      {
+        "id": "Pengolahan sumber daya di dalam negeri",
+        "en": "Domestic processing of resources"
+      },
+      {
+        "id": "Kemitraan dagang yang setara",
+        "en": "Trade partnerships on equal terms"
+      },
+      {
+        "id": "Stabilitas harga dan daya beli",
+        "en": "Stable prices and purchasing power"
+      }
+    ],
+    "metrics": [
+      {
+        "value": {
+          "id": "5,47%",
+          "en": "5.47%"
+        },
+        "label": {
+          "id": "pertumbuhan ekonomi, Januari–September 2026",
+          "en": "growth, January–September 2026"
+        },
+        "sourceUrl": "https://presidenri.go.id/siaran-pers/dua-tahun-kabinet-merah-putih-presiden-prabowo-paparkan-capaian-dari-pangan-hingga-investasi/"
+      },
+      {
+        "value": {
+          "id": "Rp1.539 T",
+          "en": "Rp1,539 tn"
+        },
+        "label": {
+          "id": "realisasi investasi, Januari–September 2026",
+          "en": "realised investment, January–September 2026"
+        },
+        "sourceUrl": "https://presidenri.go.id/siaran-pers/dua-tahun-kabinet-merah-putih-presiden-prabowo-paparkan-capaian-dari-pangan-hingga-investasi/"
+      }
+    ],
+    "crop": "top",
+    "related": [
+      "fakta-ekonomi-2026",
+      "kerja-sama-indonesia-brasil",
+      "perpres-12-2025"
+    ],
+    "morePhotos": []
+  },
+  {
+    "id": "sdm",
+    "order": 4,
+    "photo": "anak-sekolah",
+    "tab": {
+      "id": "Sumber Daya Manusia",
+      "en": "Human Capital"
+    },
+    "heading": {
+      "id": "Generasi sehat, terdidik, dan siap bekerja",
+      "en": "A healthy, educated generation ready to work"
+    },
+    "summary": {
+      "id": "Pembangunan manusia dimulai dari gizi dan pendidikan, lalu berlanjut pada kesempatan kerja yang merata.",
+      "en": "Human development starts with nutrition and schooling and carries through to fair access to work."
+    },
+    "points": [
+      {
+        "id": "Makan Bergizi Gratis bagi anak, ibu hamil, dan ibu menyusui",
+        "en": "Free Nutritious Meals for children, pregnant and breastfeeding women"
+      },
+      {
+        "id": "Akses pendidikan bermutu",
+        "en": "Access to quality education"
+      },
+      {
+        "id": "Perluasan lapangan kerja",
+        "en": "More jobs"
+      }
+    ],
+    "metrics": [
+      {
+        "value": {
+          "id": "82,9 juta",
+          "en": "82.9 million"
+        },
+        "label": {
+          "id": "sasaran penerima Makan Bergizi Gratis",
+          "en": "targeted recipients of Free Nutritious Meals"
+        },
+        "sourceUrl": "https://www.bgn.go.id/news/berita/mbg-2026-targetkan-829-juta-penerima-fondasi-indonesia-emas"
+      },
+      {
+        "value": {
+          "id": "5,4 juta",
+          "en": "5.4 million"
+        },
+        "label": {
+          "id": "lapangan kerja menurut paparan Presiden",
+          "en": "jobs, according to the President"
+        },
+        "sourceUrl": "https://www.beritasatu.com/ekonomi/3047728/prabowo-klaim-sudah-ciptakan-54-juta-lapangan-kerja"
+      }
+    ],
+    "crop": "center",
+    "related": [
+      "sidang-kabinet-paripurna",
+      "perpres-115-2025"
+    ],
+    "morePhotos": []
+  }
+]

@@ -1,0 +1,24 @@
+---
+import { UI } from "@/data/ui";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { statement, brand, country } = UI[lang];
+---
+
+<section class="container-page py-20 lg:py-24">
+  <div class="measure">
+    <h2 data-reveal class="mb-10 text-center text-title">{statement.lead}</h2>
+    <div data-reveal class="space-y-6 text-lg leading-relaxed text-slate-700">
+      {statement.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div data-reveal class="mt-14 text-center">
+      <p class="font-serif text-headline">{brand}</p>
+      <p class="mt-1 text-muted-foreground">{country}</p>
+    </div>
+  </div>
+</section>

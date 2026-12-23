@@ -1,0 +1,67 @@
+[
+  {
+    "id": "arsitektur",
+    "order": 1,
+    "photo": "istana-merdeka",
+    "title": {
+      "id": "Arsitektur",
+      "en": "Architecture"
+    },
+    "paragraphs": [
+      {
+        "id": "Istana Merdeka dirancang oleh Jacobus Bartholomeus Drossaers dengan gaya neo-Palladio. Deretan pilar putih membentuk serambi depan yang menghadap Lapangan Merdeka.",
+        "en": "Merdeka Palace was designed by Jacobus Bartholomeus Drossaers in the neo-Palladian style. A row of white columns forms the front veranda facing Merdeka Square."
+      },
+      {
+        "id": "Di halaman depan berdiri tiang bendera setinggi 17 meter dan sebuah air mancur.",
+        "en": "A 17-metre flagpole and a fountain stand on the front lawn."
+      }
+    ],
+    "source": {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Merdeka_Palace"
+    }
+  },
+  {
+    "id": "ruang-kenegaraan",
+    "order": 2,
+    "photo": "penandatanganan",
+    "title": {
+      "id": "Ruang kenegaraan",
+      "en": "State rooms"
+    },
+    "paragraphs": [
+      {
+        "id": "Ruang Kredensial menjadi tempat Presiden menerima surat kepercayaan para duta besar. Ruang Resepsi, ruang terbesar di istana, digunakan untuk jamuan kenegaraan dan pertunjukan budaya.",
+        "en": "The Credentials Room is where the President receives ambassadors’ letters of credence. The Reception Room, the largest in the palace, hosts state banquets and cultural performances."
+      },
+      {
+        "id": "Ruang Jepara dikenal karena perabot kayu berukir dari Jepara. Ruang Bendera Pusaka berkaitan dengan penyimpanan bendera yang pertama kali dikibarkan pada 17 Agustus 1945.",
+        "en": "The Jepara Room is known for its carved wooden furniture from Jepara. The Regalia Room is associated with the flag first raised on 17 August 1945."
+      }
+    ],
+    "source": {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Merdeka_Palace"
+    }
+  },
+  {
+    "id": "upacara",
+    "order": 3,
+    "photo": "upacara-perpisahan",
+    "title": {
+      "id": "Upacara kenegaraan",
+      "en": "State ceremonies"
+    },
+    "paragraphs": [
+      {
+        "id": "Sejak 1950, halaman dan serambi istana menjadi tempat upacara peringatan Hari Kemerdekaan. Di sini pula Presiden menyambut kepala negara sahabat.",
+        "en": "Since 1950, the lawn and veranda have hosted Independence Day ceremonies. The President also welcomes visiting heads of state here."
+      }
+    ],
+    "source": {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Merdeka_Palace"
+    }
+  }
+]

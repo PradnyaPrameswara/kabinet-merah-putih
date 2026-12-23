@@ -1,0 +1,1 @@
+Presidential Instruction 9 of 2025 was signed on 27 March 2025. It directs government bodies to speed up the creation of 80,000 Red and White Village Cooperatives, funded from the state budget, regional budgets and other lawful sources.

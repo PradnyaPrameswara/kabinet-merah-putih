@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import garuda from "@/assets/garuda.png";
+import { DesktopNav, MenuDrawer } from "@/components/islands/HeaderNav";
+import { SearchDialog } from "@/components/islands/SearchDialog";
+import { CATEGORY_LABELS } from "@/data/categories";
+import { documentPath, getAllDocuments } from "@/data/documents";
+import { getNavigation } from "@/data/navigation";
+import { switchLanguagePath } from "@/data/routes";
+import { homePath, leaderPath, UI } from "@/data/ui";
+import type { Lang, SearchEntry } from "@/types";
+
+interface Props {
+  lang: Lang;
+  overlay: boolean;
+}
+
+const { lang, overlay } = Astro.props;
+const ui = UI[lang];
+const items = getNavigation(lang);
+const labels = { menu: ui.menu, close: ui.close, mainNav: ui.mainNav, brand: ui.brand, country: ui.country };
+
+const [leaders, documents] = await Promise.all([getCollection("leaders"), getAllDocuments()]);
+
+const entries: SearchEntry[] = [
+  ...leaders.map((leader) => ({
+    title: leader.data.name,
+    kind: `${ui.search.profile} · ${leader.data.office[lang]}`,
+    text: leader.data.summary[lang],
+    href: leaderPath(leader.id, lang),
+  })),
+  ...items.map((item) => ({ title: item.label, kind: ui.search.page, href: item.href })),
+  ...documents.map((document) => ({
+    title: document.data.title[lang],
+    kind: CATEGORY_LABELS[document.data.category][lang],
+    text: document.data.summary[lang],
+    href: documentPath(document.id, lang),
+  })),
+];
+
+const languages: Lang[] = ["id", "en"];
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  data-header
+  data-overlay={overlay ? "" : undefined}
+  class="group/header sticky top-0 z-40 bg-background text-foreground shadow-[0_1px_0_var(--color-border)] transition-[background-color,color,box-shadow] duration-200 ease-out data-overlay:bg-transparent data-overlay:text-white data-overlay:shadow-none"
+>
+  <div class="container-wide grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-2">
+    <div class="-ml-2">
+      <MenuDrawer client:load items={items} labels={labels} />
+    </div>
+
+    <a href={homePath(lang)} class="flex flex-col items-center gap-1.5">
+      <Image
+        src={garuda}
+        alt=""
+        height={96}
+        class="h-10 w-auto"
+        loading="eager"
+      />
+      <span class="caps text-[0.625rem] whitespace-nowrap sm:text-[0.6875rem]">{ui.brand}</span>
+      <span class="sr-only">{ui.country}</span>
+    </a>
+
+    <div class="-mr-2 flex items-center justify-end sm:gap-2">
+      <SearchDialog client:load entries={entries} labels={ui.search} closeLabel={ui.close} />
+      <nav aria-label={ui.language} class="flex">
+        {
+          languages.map((code) => (
+            <a
+              href={switchLanguagePath(currentPath, code)}
+              hreflang={code}
+              lang={code}
+              aria-current={code === lang ? "true" : undefined}
+              class="caps flex min-h-11 items-center px-1.5 underline-offset-6 hover:underline aria-[current]:underline sm:px-2"
+            >
+              {code}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+
+  <div class="container-wide h-11">
+    <div class="h-full border-t border-slate-300 group-data-overlay/header:border-white/60">
+      <div class="hidden h-full justify-center lg:flex">
+        <DesktopNav client:load items={items} labels={labels} currentPath={currentPath} />
+      </div>
+      <nav aria-label={ui.mainNav} class="-mx-5 h-full overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:hidden">
+        <ul class="flex h-full w-max min-w-full items-center justify-between gap-7">
+          {
+            items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.href === currentPath ? "page" : undefined}
+                  class="caps flex min-h-11 items-center whitespace-nowrap underline-offset-6 aria-[current=page]:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

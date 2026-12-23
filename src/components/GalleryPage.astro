@@ -1,0 +1,60 @@
+---
+import { GalleryGrid } from "@/components/islands/GalleryGrid";
+import { getPhoto, optimizePhoto } from "@/data/photos";
+import { creditsPath, formatDate, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { GalleryPhoto, Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+/* The first photo of each category becomes the wide feature frame above the wall. */
+const WALL: Pick<GalleryPhoto, "id" | "category" | "frame">[] = [
+  { id: "istana-merdeka", category: "palaces", frame: "wide" },
+  { id: "prabowo-subianto", category: "presidency", frame: "portrait" },
+  { id: "ktt-asean", category: "occasions", frame: "wide" },
+  { id: "sawah-jatiluwih", category: "people", frame: "landscape" },
+  { id: "pergantian-jaga", category: "palaces", frame: "landscape" },
+  { id: "keterangan-pers", category: "presidency", frame: "landscape" },
+  { id: "panen-padi", category: "people", frame: "square" },
+  { id: "jamuan-kenegaraan", category: "occasions", frame: "landscape" },
+  { id: "istana-merdeka-dekat", category: "palaces", frame: "tall" },
+  { id: "parade-tni", category: "occasions", frame: "landscape" },
+  { id: "penandatanganan", category: "occasions", frame: "square" },
+  { id: "istana-garuda", category: "palaces", frame: "square" },
+  { id: "amran-sulaiman", category: "presidency", frame: "portrait" },
+  { id: "upacara-perpisahan", category: "occasions", frame: "square" },
+  { id: "istana-bogor", category: "palaces", frame: "landscape" },
+  { id: "wantimpres", category: "presidency", frame: "landscape" },
+  { id: "hut-tni", category: "occasions", frame: "landscape" },
+  { id: "anak-sekolah", category: "people", frame: "landscape" },
+];
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const page = ui.pages.gallery;
+
+const photos = await Promise.all(
+  WALL.map(async (entry): Promise<GalleryPhoto> => {
+    const photo = await getPhoto(entry.id);
+    const { alt, author, license, licenseUrl, date } = photo.data;
+
+    return {
+      ...entry,
+      alt: alt[lang],
+      author,
+      license: licenseUrl ? license : ui.gallery.publicDomain,
+      date: date && formatDate(new Date(date), lang),
+      tile: await optimizePhoto(photo, lang, [480, 800, 1200, 1920]),
+      full: await optimizePhoto(photo, lang, [800, 1200, 1920]),
+    };
+  }),
+);
+---
+
+<BaseLayout title={`${page.title} | ${ui.brand}`} description={ui.gallery.title} lang={lang}>
+  <div data-enter class="bg-card">
+    <GalleryGrid client:load photos={photos} creditsHref={creditsPath(lang)} closeLabel={ui.close} labels={page} />
+  </div>
+</BaseLayout>

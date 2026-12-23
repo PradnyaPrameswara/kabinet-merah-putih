@@ -1,0 +1,14 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import LeaderPage from "@/components/LeaderPage.astro";
+
+interface Props {
+  leader: CollectionEntry<"leaders">;
+}
+
+export async function getStaticPaths() {
+  return (await getCollection("leaders")).map((leader) => ({ params: { slug: leader.id }, props: { leader } }));
+}
+---
+
+<LeaderPage leader={Astro.props.leader} lang="id" />

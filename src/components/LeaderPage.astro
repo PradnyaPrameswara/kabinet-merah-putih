@@ -1,0 +1,53 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { getLocalizedBody } from "@/data/documents";
+import { homePath, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+  leader: CollectionEntry<"leaders">;
+}
+
+const { leader, lang } = Astro.props;
+const { data } = leader;
+const { Content } = await render(await getLocalizedBody(leader, lang));
+const ui = UI[lang];
+---
+
+<BaseLayout title={`${data.name} | ${ui.brand}`} description={data.summary[lang]} lang={lang}>
+  <article class="container-page grid gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
+    <div class="lg:col-span-5">
+      <Photo
+        id={data.photo.id}
+        lang={lang}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 64rem) 40vw, 100vw"
+        priority
+        class="aspect-[4/5] w-full object-cover object-top lg:sticky lg:top-36"
+      />
+    </div>
+    <div class="lg:col-span-7">
+      <h1 class="text-title">{data.name}</h1>
+      <p class="caps mt-3 text-crimson">{data.office[lang]}</p>
+      <div class="prose-state mt-8"><Content /></div>
+      <h2 class="mt-14 text-headline">{ui.detail.milestones}</h2>
+      <dl class="mt-5 divide-y border-y">
+        {
+          data.milestones.map((milestone) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+              <dt class="font-mono text-sm leading-6 text-gold">{milestone.year}</dt>
+              <dd>{milestone.text[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-6 text-sm">
+        {ui.detail.source}:{" "}<a href={data.source.url} class="underline underline-offset-4">{data.source.name}</a>
+      </p>
+      <a href={`${homePath(lang)}#administrasi`} class="caps mt-8 inline-block underline underline-offset-6">{ui.detail.back}</a>
+    </div>
+  </article>
+</BaseLayout>

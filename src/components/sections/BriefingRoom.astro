@@ -1,0 +1,31 @@
+---
+import { BriefingArchive } from "@/components/islands/BriefingArchive";
+import { CATEGORIES, CATEGORY_LABELS } from "@/data/categories";
+import { documentPath, getDocuments } from "@/data/documents";
+import { formatDate, UI } from "@/data/ui";
+import type { ArchiveItem, FilterOption, Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { archive } = UI[lang];
+
+const items: ArchiveItem[] = (await getDocuments()).map(({ id, data }) => ({
+  id,
+  title: data.title[lang],
+  summary: data.summary[lang],
+  category: data.category,
+  categoryLabel: CATEGORY_LABELS[data.category][lang],
+  date: formatDate(data.date, lang),
+  isoDate: data.date.toISOString(),
+  href: documentPath(id, lang),
+}));
+
+const filters: FilterOption[] = CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value][lang] }));
+---
+
+<section id="ruang-pers">
+  <BriefingArchive client:visible items={items} filters={filters} labels={archive} />
+</section>

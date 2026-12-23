@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from "astro:content";
+import DocumentPage from "@/components/DocumentPage.astro";
+import { getAllDocuments } from "@/data/documents";
+
+interface Props {
+  document: CollectionEntry<"documents">;
+}
+
+export async function getStaticPaths() {
+  return (await getAllDocuments()).map((document) => ({ params: { slug: document.id }, props: { document } }));
+}
+---
+
+<DocumentPage document={Astro.props.document} lang="en" />

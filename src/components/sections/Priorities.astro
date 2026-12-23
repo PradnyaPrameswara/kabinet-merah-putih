@@ -1,0 +1,52 @@
+---
+import { getImage } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import { PriorityTabs } from "@/components/islands/PriorityTabs";
+import { UI } from "@/data/ui";
+import type { Lang, PriorityPanel } from "@/types";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { priorities } = UI[lang];
+
+const entries = (await getCollection("priorities")).sort((a, b) => a.data.order - b.data.order);
+
+const panels = await Promise.all(
+  entries.map(async ({ id, data }): Promise<PriorityPanel> => {
+    const photo = await getEntry(data.photo);
+    const image = await getImage({ src: photo.data.src, widths: [640, 1280, 1920] });
+
+    return {
+      id,
+      crop: data.crop,
+      tab: data.tab[lang],
+      heading: data.heading[lang],
+      summary: data.summary[lang],
+      points: data.points.map((point) => point[lang]),
+      metrics: data.metrics.map((metric) => ({
+        value: metric.value[lang],
+        label: metric.label[lang],
+        sourceUrl: metric.sourceUrl,
+      })),
+      image: {
+        src: image.src,
+        srcSet: image.srcSet.attribute,
+        width: photo.data.src.width,
+        height: photo.data.src.height,
+        alt: photo.data.alt[lang],
+      },
+    };
+  }),
+);
+---
+
+<section id="prioritas" class="border-t pt-20 lg:pt-24">
+  <div class="container-page">
+    <SectionHeading title={priorities.title} text={priorities.text} />
+  </div>
+  <PriorityTabs client:visible panels={panels} label={priorities.title} sourceLabel={priorities.source} />
+</section>

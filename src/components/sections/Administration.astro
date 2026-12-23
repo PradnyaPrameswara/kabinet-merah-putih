@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { leaderPath, UI } from "@/data/ui";
+import type { Lang } from "@/types";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { administration } = UI[lang];
+const leaders = (await getCollection("leaders")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="administrasi" class="border-t">
+  <div class="container-page py-20 lg:py-24">
+    <SectionHeading title={administration.title} text={administration.text} />
+    <div class="grid gap-14 md:grid-cols-2 md:gap-8">
+      {
+        leaders.map((leader) => (
+          <article data-reveal class="group relative">
+            <div class="overflow-hidden bg-primary">
+              <Photo
+                id={leader.data.photo.id}
+                lang={lang}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 48rem) 45vw, 100vw"
+                class="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
+            <h3 class="mt-6 font-serif text-headline">{leader.data.name}</h3>
+            <p class="caps mt-2 text-crimson">{leader.data.office[lang]}</p>
+            <p class="mt-5 max-w-prose text-lg leading-relaxed text-slate-700">{leader.data.summary[lang]}</p>
+            <a
+              href={leaderPath(leader.id, lang)}
+              class="caps mt-6 inline-block underline underline-offset-6 after:absolute after:inset-0"
+            >
+              {administration.profile}
+              <span class="sr-only">: {leader.data.name}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

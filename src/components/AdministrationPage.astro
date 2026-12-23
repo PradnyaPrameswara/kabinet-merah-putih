@@ -1,0 +1,148 @@
+---
+import { getCollection } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { Badge } from "@/components/ui/badge";
+import { leaderPath, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const page = ui.pages.administration;
+
+const [leaders, offices] = await Promise.all([getCollection("leaders"), getCollection("offices")]);
+
+leaders.sort((a, b) => a.data.order - b.data.order);
+
+offices.sort((a, b) => a.data.order - b.data.order);
+
+const groups = (["coordinating", "ministries", "equivalent"] as const).map((key) => ({
+  key,
+  title: page.groups[key],
+  offices: offices.filter((office) => office.data.group === key),
+}));
+
+const source = offices[0]?.data.source;
+---
+
+<BaseLayout title={`${page.title} | ${ui.brand}`} description={page.text} lang={lang}>
+  <header class="container-wide grid gap-10 pt-14 pb-14 lg:grid-cols-12 lg:items-end lg:pt-24 lg:pb-16">
+    <h1 data-enter class="text-display lg:col-span-7">{page.title}</h1>
+    <div data-enter class="lg:col-span-4 lg:col-start-9">
+      <p class="text-lg leading-relaxed text-slate-700">{page.text}</p>
+      <nav aria-label={page.jump} class="mt-7">
+        <ul class="divide-y border-y">
+          <li>
+            <a href="#pimpinan" class="caps flex min-h-11 items-center justify-between underline-offset-6 hover:underline">
+              {page.leadership}
+              <span aria-hidden="true">↓</span>
+            </a>
+          </li>
+          {
+            groups.map((group) => (
+              <li>
+                <a href={`#${group.key}`} class="caps flex min-h-11 items-center justify-between underline-offset-6 hover:underline">
+                  {group.title}
+                  <span class="font-mono tracking-normal text-muted-foreground">{group.offices.length}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="pimpinan" aria-label={page.leadership} class="bg-state text-white">
+    <div class="container-wide grid gap-16 py-16 lg:gap-0 lg:divide-x lg:divide-white/20 lg:py-24 xl:grid-cols-2">
+      {
+        leaders.map((leader, index) => (
+          <article
+            class:list={[
+              "grid gap-7 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:items-end sm:gap-8",
+              index === 0 ? "xl:pr-12" : "lg:border-t lg:border-white/20 lg:pt-16 xl:border-t-0 xl:pt-0 xl:pl-12",
+            ]}
+          >
+            <div class="overflow-hidden">
+              <div data-settle>
+                <Photo
+                  id={leader.data.photo.id}
+                  lang={lang}
+                  widths={[400, 640, 960]}
+                  sizes="(min-width: 80rem) 22vw, (min-width: 40rem) 45vw, 100vw"
+                  class="aspect-[2/3] w-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <div class="border-t border-gold-bright pt-5">
+              <p class="caps text-slate-300">{leader.data.office[lang]}</p>
+              <h2 class="mt-3 text-title">{leader.data.name}</h2>
+              <p class="mt-5 leading-relaxed text-slate-200">{leader.data.summary[lang]}</p>
+              <a
+                href={leaderPath(leader.id, lang)}
+                class="caps mt-7 inline-flex min-h-11 items-center border border-white/60 px-5 transition-[background-color,color,transform] duration-150 ease-out hover:bg-white hover:text-primary active:scale-[0.97]"
+              >
+                {ui.administration.profile}
+                <span class="sr-only">: {leader.data.name}</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="direktori">
+    <div class="container-wide flex flex-col gap-4 pt-16 pb-8 lg:flex-row lg:items-end lg:justify-between lg:pt-24">
+      <h2 id="direktori" class="text-title">{page.cabinet}</h2>
+      <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
+        {page.asOf}{" "}<a href={source} class="text-foreground underline underline-offset-4">{ui.detail.source}</a>
+      </p>
+    </div>
+
+    <nav aria-label={page.cabinet} class="sticky top-(--header-height) z-30 border-y border-foreground bg-background">
+      <ul class="container-wide flex overflow-x-auto [scrollbar-width:none]">
+        {
+          groups.map((group) => (
+            <li class="shrink-0">
+              <a href={`#${group.key}`} class="caps mr-8 flex min-h-12 items-center underline-offset-6 hover:underline">
+                {group.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="container-wide pb-20 lg:pb-28">
+      {
+        groups.map((group) => (
+          <section id={group.key} class="scroll-mt-12 pt-14">
+            <div class="flex items-baseline justify-between pb-5">
+              <h3 class="font-serif text-headline">{group.title}</h3>
+              <span class="font-mono text-sm text-muted-foreground">{group.offices.length}</span>
+            </div>
+            <dl data-cascade class="grid border-t border-l sm:grid-cols-2 lg:grid-cols-3">
+              {group.offices.map(({ data }) => (
+                <div class="relative flex min-h-32 flex-col justify-between gap-5 border-r border-b p-5 transition-[transform,box-shadow,background-color] duration-200 ease-out hover:z-10 hover:-translate-y-0.5 hover:bg-card hover:shadow-md">
+                  <dt class="text-sm leading-snug text-muted-foreground">{data.office[lang]}</dt>
+                  <dd class="text-lg leading-snug">
+                    {data.holder ?? (
+                      <Badge variant="outline" className="border-gold/50 bg-gold/5 text-gold">
+                        {page.pending}
+                      </Badge>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

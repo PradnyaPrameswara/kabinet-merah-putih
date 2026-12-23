@@ -1,0 +1,85 @@
+---
+import { getEntry } from "astro:content";
+import Photo from "@/components/Photo.astro";
+import { UI } from "@/data/ui";
+import type { Lang } from "@/types";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { palace, gallery } = UI[lang];
+
+const tiles = [
+  { id: "jamuan-kenegaraan", span: "md:col-span-7", ratio: "aspect-[3/2] md:aspect-auto md:h-[30rem]" },
+  { id: "istana-bogor", span: "md:col-span-5", ratio: "aspect-[3/2] md:aspect-auto md:h-[30rem]" },
+  { id: "sawah-jatiluwih", span: "md:col-span-4", ratio: "aspect-[3/2] md:aspect-auto md:h-80" },
+  { id: "upacara-perpisahan", span: "md:col-span-8", ratio: "aspect-[3/2] md:aspect-auto md:h-80" },
+  { id: "istana-garuda", span: "md:col-span-6", ratio: "aspect-[3/2] md:aspect-auto md:h-96" },
+  { id: "pergantian-jaga", span: "md:col-span-6", ratio: "aspect-[3/2] md:aspect-auto md:h-96" },
+];
+
+const captioned = await Promise.all(
+  tiles.map(async (tile) => {
+    const photo = await getEntry("photos", tile.id);
+
+    return { ...tile, caption: photo?.data.alt[lang] };
+  }),
+);
+---
+
+<section id="istana-merdeka" class="border-t">
+  <div class="container-page grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+    <div data-reveal class="overflow-hidden lg:col-span-7">
+      <Photo
+        id="istana-merdeka-dekat"
+        lang={lang}
+        widths={[640, 960, 1400]}
+        sizes="(min-width: 64rem) 55vw, 100vw"
+        parallax
+        class="aspect-[3/2] w-full object-cover"
+      />
+    </div>
+    <div data-reveal class="lg:col-span-5">
+      <h2 class="text-title">{palace.title}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{palace.text}</p>
+      <dl class="mt-8 divide-y border-y">
+        {
+          palace.facts.map((fact) => (
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-muted-foreground">{fact.label}</dt>
+              <dd class="text-2xl tracking-tight whitespace-nowrap tabular-nums">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="galeri" class="border-t pt-20 lg:pt-24">
+  <div class="container-page">
+    <SectionHeading title={gallery.title} />
+  </div>
+  <div class="grid gap-1 md:grid-cols-12">
+    {
+      captioned.map((tile) => (
+        <figure data-reveal class={`relative overflow-hidden bg-primary ${tile.span}`}>
+          <Photo
+            id={tile.id}
+            lang={lang}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 60vw, 100vw"
+            decorative
+            class={`w-full object-cover ${tile.ratio}`}
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-primary/95 via-primary/70 to-transparent px-5 pt-16 pb-5 text-sm text-white">
+            {tile.caption}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

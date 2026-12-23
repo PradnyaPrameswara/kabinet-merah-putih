@@ -1,0 +1,51 @@
+---
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import PageTopper from "@/components/PageTopper.astro";
+import Photo from "@/components/Photo.astro";
+import { Badge } from "@/components/ui/badge";
+import { CATEGORY_LABELS } from "@/data/categories";
+import { getLocalizedBody } from "@/data/documents";
+import { formatDate, homePath, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+  document: CollectionEntry<"documents">;
+}
+
+const { document, lang } = Astro.props;
+const { data } = document;
+const { Content } = await render(await getLocalizedBody(document, lang));
+const photo = data.photo && (await getEntry(data.photo));
+const ui = UI[lang];
+---
+
+<BaseLayout title={`${data.title[lang]} | ${ui.brand}`} description={data.summary[lang]} lang={lang}>
+  <article>
+    <PageTopper title={data.title[lang]}>
+      <div class="mb-6 flex items-center justify-center gap-3 text-sm text-slate-300">
+        <Badge className="bg-crimson">{CATEGORY_LABELS[data.category][lang]}</Badge>
+        <time datetime={data.date.toISOString()}>{formatDate(data.date, lang)}</time>
+      </div>
+    </PageTopper>
+    <div class="container-page py-14 lg:py-20">
+      {
+        photo && (
+          <figure class="mb-14">
+            <Photo id={photo.id} lang={lang} widths={[640, 1200, 1920]} sizes="(min-width: 80rem) 75rem, 100vw" priority decorative class="max-h-[40rem] w-full object-cover" />
+            <figcaption class="mt-3 text-sm text-muted-foreground">{photo.data.alt[lang]}</figcaption>
+          </figure>
+        )
+      }
+      <div class="measure">
+        <p class="text-xl leading-relaxed">{data.summary[lang]}</p>
+        <div class="prose-state mt-8"><Content /></div>
+        <p class="mt-10 border-t pt-6 text-sm">
+          {ui.detail.source}:{" "}<a href={data.source.url} class="underline underline-offset-4">{data.source.name}</a>
+        </p>
+        <a href={`${homePath(lang)}#ruang-pers`} class="caps mt-8 inline-block underline underline-offset-6">{ui.detail.back}</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import { cn } from "cn";
+import Photo from "@/components/Photo.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { UI } from "@/data/ui";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero } = UI[lang];
+---
+
+<section
+  data-hero
+  class="relative isolate -mt-(--header-height) flex min-h-[calc(100svh-2rem)] items-end overflow-hidden bg-primary text-white"
+>
+  <div data-header-sentinel class="absolute top-0 h-24 w-px"></div>
+  <div class="absolute inset-0 -z-20">
+    <div data-hero-image class="h-full">
+      <Photo
+        id="istana-merdeka"
+        lang={lang}
+        widths={[800, 1280, 1920, 2560]}
+        sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+        priority
+        class="h-full w-full object-cover object-[46%_100%]"
+      />
+    </div>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-primary from-10% via-primary/70 via-50% to-primary/30"></div>
+  <div class="absolute inset-x-0 top-0 -z-10 h-56 bg-linear-to-b from-primary/80 to-transparent"></div>
+
+  <div class="container-page pt-56 pb-14 text-center lg:pb-20">
+    <p data-hero-item class="caps">{hero.eyebrow}</p>
+    <h1 data-hero-item class="mx-auto mt-5 max-w-6xl text-display">{hero.title}</h1>
+    <p data-hero-item class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">{hero.text}</p>
+    <div data-hero-item class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href="#berita" class={cn(buttonVariants({ size: "lg" }), "caps h-12 text-xs bg-white text-primary hover:bg-slate-200")}>
+        {hero.primary}
+      </a>
+      <a
+        href="#prioritas"
+        class={cn(
+          buttonVariants({ size: "lg", variant: "outline" }),
+          "caps h-12 text-xs border-white/70 bg-primary/40 text-white hover:bg-primary/70 hover:text-white",
+        )}
+      >
+        {hero.secondary}
+      </a>
+    </div>
+  </div>
+</section>

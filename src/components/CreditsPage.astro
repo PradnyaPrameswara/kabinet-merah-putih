@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import PageTopper from "@/components/PageTopper.astro";
+import { UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const photos = await getCollection("photos");
+const ui = UI[lang];
+---
+
+<BaseLayout title={`${ui.gallery.credits} | ${ui.brand}`} description={ui.gallery.creditsText} lang={lang}>
+  <PageTopper title={ui.gallery.credits} />
+  <div class="container-page py-14 lg:py-20">
+    <p class="max-w-2xl text-lg text-slate-700">
+      {ui.gallery.creditsText}
+    </p>
+    <ul class="mt-10 divide-y border-y">
+      {
+        photos.map(({ data }) => (
+          <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr_10rem] md:gap-6">
+            <a href={data.page} class="underline underline-offset-4">{data.alt[lang]}</a>
+            <span class="text-muted-foreground">{data.author}</span>
+            {data.licenseUrl ? (
+              <a href={data.licenseUrl} class="underline underline-offset-4">{data.license}</a>
+            ) : (
+              <span>{ui.gallery.publicDomain}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
