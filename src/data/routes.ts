@@ -1,5 +1,5 @@
 import type { Lang } from "@/types";
-import { localePath } from "@/data/ui";
+import { localePath, stripBase, withBase } from "@/data/ui";
 
 export const PAGE_PATHS = {
   administration: { id: "/administrasi/", en: "/en/administration/" },
@@ -13,13 +13,14 @@ export const PAGE_PATHS = {
 export type PageKey = keyof typeof PAGE_PATHS;
 
 export function pagePath(page: PageKey, lang: Lang): string {
-  return PAGE_PATHS[page][lang];
+  return withBase(PAGE_PATHS[page][lang]);
 }
 
 export function switchLanguagePath(pathname: string, lang: Lang): string {
-  const page = Object.values(PAGE_PATHS).find((paths) => paths.id === pathname || paths.en === pathname);
+  const stripped = stripBase(pathname);
+  const page = Object.values(PAGE_PATHS).find((paths) => paths.id === stripped || paths.en === stripped);
 
-  if (page) return page[lang];
+  if (page) return withBase(page[lang]);
 
-  return localePath(pathname.replace(/^\/en(?=\/)/, ""), lang);
+  return localePath(stripped.replace(/^\/en(?=\/)/, ""), lang);
 }
