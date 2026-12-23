@@ -1,10 +1,11 @@
 ---
-import { getEntry, render, type CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import { DocumentMeta } from "@/components/DocumentMeta";
 import PageTopper from "@/components/PageTopper.astro";
 import Photo from "@/components/Photo.astro";
 import { CATEGORY_LABELS } from "@/data/categories";
 import { getLocalizedBody } from "@/data/documents";
+import { getPhoto } from "@/data/photos";
 import { formatDate, homePath, UI } from "@/data/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Lang } from "@/types";
@@ -17,7 +18,7 @@ interface Props {
 const { document, lang } = Astro.props;
 const { data } = document;
 const { Content } = await render(await getLocalizedBody(document, lang));
-const photo = data.photo && (await getEntry(data.photo));
+const photo = data.photo && (await getPhoto(data.photo.id));
 const ui = UI[lang];
 ---
 

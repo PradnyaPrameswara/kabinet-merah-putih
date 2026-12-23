@@ -1,0 +1,20 @@
+---
+import ReferencePage from "@/components/ReferencePage.astro";
+import { UI } from "@/data/ui";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { list, steps, note } = UI[lang].pages.complaints;
+---
+
+<ReferencePage lang={lang} page="complaints">
+  <h2 class="mt-16 text-headline">{list}</h2>
+  <ol class="mt-6 list-decimal space-y-3 pl-6 text-lg leading-relaxed text-slate-700">
+    {steps.map((step) => <li class="pl-2">{step}</li>)}
+  </ol>
+  <p class="mt-6 text-sm text-muted-foreground">{note}</p>
+</ReferencePage>

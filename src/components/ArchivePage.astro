@@ -1,0 +1,31 @@
+---
+import { DocumentArchive } from "@/components/islands/DocumentArchive";
+import { toDocumentItem } from "@/data/documentItems";
+import { getAllDocuments } from "@/data/documents";
+import { UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+const { archive: page, actions } = ui.pages;
+
+const items = (await getAllDocuments()).map((document) => toDocumentItem(document, lang));
+const years = [...new Set(items.map((item) => item.year))];
+---
+
+<BaseLayout title={`${page.title} | ${ui.brand}`} description={page.text} lang={lang}>
+  <DocumentArchive
+    client:load
+    items={items}
+    years={years}
+    page={page}
+    labels={ui.archive}
+    yearLabels={{ filter: actions.year, all: actions.allYears }}
+    sourceLabel={ui.detail.source}
+  />
+</BaseLayout>

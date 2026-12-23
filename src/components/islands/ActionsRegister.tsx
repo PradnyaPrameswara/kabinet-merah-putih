@@ -1,10 +1,5 @@
-import {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-} from "@ui-sdk/react/segmented-control";
-import { cn } from "cn";
-import { useMemo, useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
+import { FilterTabs } from "@/components/islands/FilterTabs";
 import { Input } from "@/components/ui/input";
 import type { UiStrings } from "@/data/ui";
 import type { DocumentItem, FilterOption } from "@/types";
@@ -17,61 +12,21 @@ interface ActionsRegisterProps {
   page: UiStrings["pages"]["actions"];
 }
 
-interface FilterTabsProps {
-  label: string;
-  options: FilterOption[];
-  value: string;
-  onChange: (value: string) => void;
-  className?: string;
-  itemClassName: string;
-}
-
 const ALL = "all";
-
-function FilterTabs({ label, options, value, onChange, className, itemClassName }: FilterTabsProps) {
-  return (
-    <div className="overflow-x-auto [scrollbar-width:none]">
-      <div className="mx-auto w-max px-5">
-        <SegmentedControl
-          aria-label={label}
-          value={value}
-          onValueChange={(next) => onChange(next ?? ALL)}
-          className={cn("filter-tabs", className)}
-        >
-          <SegmentedControlIndicator />
-          {options.map((option) => (
-            <SegmentedControlItem
-              key={option.value}
-              value={option.value}
-              className={cn(
-                "caps flex min-h-14 cursor-pointer items-center px-5 whitespace-nowrap transition-colors duration-150 xl:px-7",
-                itemClassName,
-              )}
-            >
-              {option.label}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
-      </div>
-    </div>
-  );
-}
 
 export function ActionsRegister({ items, categories, years, labels, page }: ActionsRegisterProps) {
   const [category, setCategory] = useState<string>(ALL);
   const [year, setYear] = useState<string>(ALL);
   const [query, setQuery] = useState<string>("");
 
-  const visible = useMemo<DocumentItem[]>(() => {
-    const term = query.trim().toLowerCase();
+  const term = query.trim().toLowerCase();
 
-    return items.filter(
-      (item) =>
-        (category === ALL || item.category === category) &&
-        (year === ALL || item.year === year) &&
-        `${item.title} ${item.summary} ${item.number ?? ""}`.toLowerCase().includes(term),
-    );
-  }, [items, category, year, query]);
+  const visible = items.filter(
+    (item) =>
+      (category === ALL || item.category === category) &&
+      (year === ALL || item.year === year) &&
+      `${item.title} ${item.summary} ${item.number ?? ""}`.toLowerCase().includes(term),
+  );
 
   const handleQuery = (event: ChangeEvent<HTMLInputElement>): void => setQuery(event.target.value);
 
@@ -96,7 +51,6 @@ export function ActionsRegister({ items, categories, years, labels, page }: Acti
             options={[{ value: ALL, label: labels.all }, ...categories]}
             value={category}
             onChange={setCategory}
-            itemClassName="text-slate-300 hover:text-white data-checked:text-white"
           />
         </div>
       </div>
@@ -106,8 +60,7 @@ export function ActionsRegister({ items, categories, years, labels, page }: Acti
           options={[{ value: ALL, label: page.allYears }, ...years.map((value) => ({ value, label: value }))]}
           value={year}
           onChange={setYear}
-          className="filter-tabs-light"
-          itemClassName="text-muted-foreground hover:text-foreground data-checked:text-foreground"
+          tone="stone"
         />
       </div>
 

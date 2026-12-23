@@ -1,7 +1,7 @@
 ---
-import { getImage } from "astro:assets";
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { PriorityTabs } from "@/components/islands/PriorityTabs";
+import { getPhoto, optimizePhoto } from "@/data/photos";
 import { UI } from "@/data/ui";
 import type { Lang, PriorityPanel } from "@/types";
 import SectionHeading from "./SectionHeading.astro";
@@ -17,8 +17,7 @@ const entries = (await getCollection("priorities")).sort((a, b) => a.data.order 
 
 const panels = await Promise.all(
   entries.map(async ({ id, data }): Promise<PriorityPanel> => {
-    const photo = await getEntry(data.photo);
-    const image = await getImage({ src: photo.data.src, widths: [640, 1280, 1920] });
+    const photo = await getPhoto(data.photo.id);
 
     return {
       id,
@@ -32,13 +31,7 @@ const panels = await Promise.all(
         label: metric.label[lang],
         sourceUrl: metric.sourceUrl,
       })),
-      image: {
-        src: image.src,
-        srcSet: image.srcSet.attribute,
-        width: photo.data.src.width,
-        height: photo.data.src.height,
-        alt: photo.data.alt[lang],
-      },
+      image: await optimizePhoto(photo, lang, [640, 1280, 1920]),
     };
   }),
 );

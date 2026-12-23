@@ -1,5 +1,5 @@
 import { SearchIcon } from "lucide-react";
-import { useMemo, useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,13 +25,11 @@ const MAX_RESULTS = 6;
 export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps) {
   const [query, setQuery] = useState<string>("");
 
-  const results = useMemo<SearchEntry[]>(() => {
-    const term = query.trim().toLowerCase();
+  const term = query.trim().toLowerCase();
 
-    if (!term) return [];
-
-    return entries.filter((entry) => `${entry.title} ${entry.kind} ${entry.text ?? ""}`.toLowerCase().includes(term));
-  }, [entries, query]);
+  const results = term
+    ? entries.filter((entry) => `${entry.title} ${entry.kind} ${entry.text ?? ""}`.toLowerCase().includes(term))
+    : [];
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => setQuery(event.target.value);
 
@@ -55,7 +53,7 @@ export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps)
         <DialogHeader className="text-left">
           <DialogTitle className="font-sans text-2xl font-normal tracking-tight">{labels.title}</DialogTitle>
           <DialogDescription aria-live="polite">
-            {query.trim() ? `${results.length} ${labels.count}` : labels.placeholder}
+            {term ? `${results.length} ${labels.count}` : labels.placeholder}
           </DialogDescription>
         </DialogHeader>
         <Input
@@ -65,7 +63,7 @@ export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps)
           aria-label={labels.title}
           className="h-12 text-base"
         />
-        {query.trim() !== "" && results.length === 0 && (
+        {term !== "" && results.length === 0 && (
           <p className="py-4 text-muted-foreground">{labels.empty}</p>
         )}
         {results.length > 0 && (

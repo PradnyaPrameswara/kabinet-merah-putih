@@ -1,6 +1,6 @@
 ---
-import { getEntry } from "astro:content";
 import Photo from "@/components/Photo.astro";
+import { getPhoto } from "@/data/photos";
 import { UI } from "@/data/ui";
 import type { Lang } from "@/types";
 import SectionHeading from "./SectionHeading.astro";
@@ -22,11 +22,7 @@ const tiles = [
 ];
 
 const captioned = await Promise.all(
-  tiles.map(async (tile) => {
-    const photo = await getEntry("photos", tile.id);
-
-    return { ...tile, caption: photo?.data.alt[lang] };
-  }),
+  tiles.map(async (tile) => ({ ...tile, caption: (await getPhoto(tile.id)).data.alt[lang] })),
 );
 ---
 

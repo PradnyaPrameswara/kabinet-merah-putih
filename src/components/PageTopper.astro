@@ -1,16 +1,14 @@
 ---
 interface Props {
   title: string;
-  text?: string;
 }
 
-const { title, text } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <header class="bg-state text-white">
   <div class="container-page py-14 text-center lg:py-18">
     <h1 class="mx-auto max-w-5xl text-title lg:text-[4rem]">{title}</h1>
-    {text && <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-300">{text}</p>}
     <slot name="after" />
   </div>
 </header>

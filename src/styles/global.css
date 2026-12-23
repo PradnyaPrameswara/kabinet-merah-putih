@@ -31,7 +31,6 @@
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
-  --radius-xl: 0;
 
   --color-background: #faf9f6;
   --color-foreground: #0f172a;
@@ -42,19 +41,15 @@
   --color-primary: #0f172a;
   --color-primary-foreground: #faf9f6;
   --color-secondary: #f1efe9;
-  --color-secondary-foreground: #0f172a;
-  --color-muted: #f1efe9;
   --color-muted-foreground: #475569;
   --color-accent: #f1efe9;
   --color-accent-foreground: #0f172a;
-  --color-destructive: #991b1b;
   --color-border: #e5e7eb;
   --color-input: #7c8798;
   --color-ring: #b45309;
 
   --color-navy-deep: #0b1026;
   --color-crimson: #991b1b;
-  --color-gold: #b45309;
   --color-gold-bright: #d4af37;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

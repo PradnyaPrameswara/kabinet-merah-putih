@@ -4,7 +4,7 @@ Items that need a human decision before this site goes public. Last reviewed 23 
 
 ## Blocking
 
-- [ ] **Authorisation.** Written approval to publish as an official channel and to use the state emblem. Until then keep the "Purwarupa" badge, the footer notice and `noindex`. When approved, remove them in `UtilityBar.astro`, `SiteFooter.astro` and `BaseLayout.astro`.
+- [ ] **Authorisation.** Written approval to publish as an official channel and to use the state emblem. The visible "Purwarupa" / "Prototype" badge and notices and the "Situs Resmi" utility-bar copy were removed at the project owner's direction on 23 December 2026. Until approval, keep `noindex` (`BaseLayout.astro`) and the footer line "Bukan situs resmi pemerintah." (`footer.disclosure` in `src/data/ui.ts`).
 - [ ] **presidenri.go.id figures.** The site blocked direct access, so these come from search summaries. Compare each with the original page.
 
   | Claim | File |
@@ -38,11 +38,16 @@ Items that need a human decision before this site goes public. Last reviewed 23 
 - [ ] **Photo dates in the gallery.** Taken from Wikimedia Commons metadata. The photo of the 81st TNI anniversary shows no date there because Commons says 1 October 2026 and the caption says 5 October.
 - [ ] **Photos of earlier events.** `/istana-merdeka/` shows President Joko Widodo receiving an ambassador (2020), the homepage shows the 2021 Independence Day ceremony, and `/prioritas/` shows Tanjung Priok in 2006. Alt text gives the dates; the first also has a visible caption. Replace them with current official photos where possible.
 - [ ] **Air Force honour guard photo.** Commons says "at the palace", 17 August 2026, without naming which palace. Confirm.
+- [ ] **Official channels** (`/laman-resmi/`, `src/data/references.ts`). `presidenri.go.id` blocks automated checks, so open it by hand and compare its own list of social accounts. The YouTube channel describes itself as official. The Instagram account rests on October 2024 press reports and a Jakarta government fact-check. No X, Facebook or TikTok account is listed because none was confirmed.
+- [ ] **SP4N-LAPOR!** (`/lapor/`). The managing bodies, SMS 1708, PANRB Regulation 5/2025, the steps and the 3, 5 and 10-day limits come from lapor.go.id on 23 December 2026. Other government pages count working days, and one describes the 5-day limit as an initial response only. Confirm with the Ministry of PANRB.
+- [ ] **JDIH** (`/jdih/`). The description follows Perpres 33/2012 and the categories on jdih.setneg.go.id. Confirm the wording. Most regulation links go to the BPK database, not to JDIH Setneg.
 - [ ] **English text.** Written for the prototype. Needs review by a professional translator, especially titles of regulations.
 
 ## Before going live
 
 - [ ] **Photo rights.** Confirm each licence on `/kredit-foto/` and ask the Palace for originals where possible.
+- [ ] **Footer copyright line.** "© 2026 Kabinet Merah Putih" names the cabinet as rights holder. Confirm the correct holder.
+- [ ] **Privacy and accessibility pages.** Drafted from how the site works today. Have them reviewed.
 - [ ] **Newsletter.** Connect a service with a privacy notice, or remove the form. It currently sends and stores nothing.
 - [ ] **UI SDK.** `@ui-sdk/react` is a beta release. Recheck the archive filter after each upgrade.
 - [ ] **Accessibility.** Test with a screen reader and by keyboard. Only automated and visual checks have been done.
