@@ -1,5 +1,4 @@
 ---
-import { Badge } from "@/components/ui/badge";
 import { UI } from "@/data/ui";
 import type { Lang } from "@/types";
 
@@ -8,15 +7,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const ui = UI[lang];
 ---
 
 <div class="bg-card text-card-foreground">
-  <div class="container-wide flex min-h-8 items-center justify-between gap-4 py-1">
-    <p class="caps text-[0.625rem] leading-snug tracking-[0.1em]">{ui.notice}</p>
-    <div class="flex shrink-0 items-center gap-5">
-      <a href="https://presidenri.go.id/" class="hidden text-xs underline-offset-4 hover:underline md:inline">presidenri.go.id</a>
-      <Badge className="bg-gold-bright text-primary" title={ui.prototypeNote}>{ui.prototype}</Badge>
-    </div>
-  </div>
+  <p class="container-wide caps flex min-h-8 items-center justify-center text-center text-[0.625rem]">{UI[lang].notice}</p>
 </div>

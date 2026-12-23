@@ -1,10 +1,7 @@
 import type { Lang } from "@/types";
 
 const id = {
-  notice: "Situs Resmi Pemerintahan Republik Indonesia — Istana Kepresidenan",
-  prototype: "Purwarupa",
-  prototypeNote:
-    "Purwarupa desain. Belum disahkan sebagai kanal resmi. Rujuk presidenri.go.id untuk informasi resmi.",
+  notice: "Republik Indonesia • Istana Kepresidenan",
   skip: "Langsung ke konten",
   brand: "Istana Kepresidenan",
   country: "Republik Indonesia",
@@ -64,7 +61,6 @@ const id = {
   },
   archive: {
     title: "Ruang Pers",
-    text: "Dokumen resmi, lembar fakta, dan pidato.",
     filter: "Saring menurut jenis",
     all: "Semua",
     search: "Cari dokumen",
@@ -77,7 +73,7 @@ const id = {
   },
   gallery: {
     title: "Istana & Kebudayaan",
-    credits: "Kredit foto",
+    credits: "Kredit Foto",
     creditsText:
       "Semua foto berasal dari Wikimedia Commons. Foto diperkecil dan dipotong agar sesuai dengan tata letak.",
     publicDomain: "Domain publik",
@@ -90,11 +86,14 @@ const id = {
     president: "Presiden",
     vicePresident: "Wakil Presiden",
     regulations: "JDIH Sekretariat Negara",
-    complaints: "Lapor! Pengaduan Rakyat",
     officialSite: "Laman resmi Presiden",
+    complaints: "Lapor! Pengaduan Rakyat",
     address: "Jalan Medan Merdeka Utara, Jakarta Pusat",
-    rights: "Hak cipta © 2026 Istana Kepresidenan Republik Indonesia",
-    builtBy: "Purwarupa dibuat oleh",
+    rights: "© 2026 Kabinet Merah Putih",
+    legal: "Informasi situs",
+    author: "Pembuat situs",
+    builtBy: "Proyek desain independen oleh",
+    disclosure: "Bukan situs resmi pemerintah.",
   },
   newsletter: {
     title: "Kabar dari Istana",
@@ -102,10 +101,64 @@ const id = {
     label: "Alamat surel",
     placeholder: "nama@contoh.id",
     submit: "Berlangganan",
-    done: "Layanan ini belum aktif pada purwarupa. Alamat Anda tidak dikirim atau disimpan.",
+    done: "Layanan ini belum aktif. Alamat Anda tidak dikirim atau disimpan.",
   },
-  detail: { back: "Kembali ke beranda", source: "Sumber", milestones: "Riwayat singkat" },
+  detail: { back: "Kembali ke beranda", source: "Sumber", references: "Rujukan resmi", milestones: "Riwayat singkat" },
   pages: {
+    archive: {
+      title: "Arsip",
+      text: "Seluruh dokumen di situs ini menurut tahun, dengan tautan ke sumbernya.",
+    },
+    jdih: {
+      title: "JDIH Sekretariat Negara",
+      paragraphs: [
+        "Jaringan Dokumentasi dan Informasi Hukum Nasional (JDIHN) adalah wadah bersama untuk mengelola dokumen hukum dan memberikan layanan informasi hukum. Dasarnya adalah Peraturan Presiden Nomor 33 Tahun 2012.",
+        "Anggotanya antara lain unit hukum pada kementerian, lembaga, dan pemerintah daerah. Kementerian Sekretariat Negara mengelola JDIH yang memuat peraturan, keputusan, instruksi, putusan pengadilan, monografi, dan artikel hukum.",
+        "Daftar di bawah ini hanya mencakup peraturan yang dirujuk situs ini. Naskah lengkap dan status berlakunya tersedia pada sumber resmi.",
+      ],
+      list: "Peraturan yang dirujuk",
+    },
+    officialSite: {
+      title: "Laman Resmi Presiden",
+      paragraphs: [
+        "Situs ini bukan laman resmi Presiden. Pernyataan, siaran pers, dan agenda resmi diterbitkan melalui kanal pemerintah di bawah ini.",
+        "Periksa alamat laman dan nama akun sebelum mempercayai atau membagikan informasi yang mengatasnamakan Presiden.",
+      ],
+    },
+    complaints: {
+      title: "Lapor! Pengaduan Rakyat",
+      paragraphs: [
+        "SP4N-LAPOR! adalah sarana resmi pemerintah bagi masyarakat untuk menyampaikan pengaduan, aspirasi, dan permintaan informasi tentang pelayanan publik, baik di pusat maupun di daerah.",
+        "Pengelolanya adalah Kementerian PANRB, Kementerian Dalam Negeri, Kementerian Komunikasi dan Digital, Kantor Staf Presiden, dan Ombudsman Republik Indonesia. Petunjuk teknisnya diatur dalam Peraturan Menteri PANRB Nomor 5 Tahun 2025.",
+        "Situs ini tidak menerima laporan. Sampaikan laporan Anda langsung melalui lapor.go.id, aplikasi LAPOR!, atau SMS ke 1708. Tersedia pilihan untuk melapor secara anonim.",
+      ],
+      list: "Alur laporan",
+      steps: [
+        "Tulis laporan dengan jelas dan lengkap.",
+        "Dalam 3 hari, laporan diverifikasi dan diteruskan kepada instansi yang berwenang.",
+        "Dalam 5 hari, instansi menindaklanjuti dan membalas laporan.",
+        "Pelapor dapat menanggapi balasan instansi dalam 10 hari.",
+        "Laporan ditindaklanjuti hingga selesai.",
+      ],
+      note: "Alur dan tenggat menurut laman LAPOR! per 23 Desember 2026.",
+    },
+    privacy: {
+      title: "Kebijakan Privasi",
+      paragraphs: [
+        "Situs ini tidak meminta pendaftaran, tidak memakai kuki, dan tidak memasang alat analitik atau iklan.",
+        "Formulir langganan belum aktif. Alamat surel yang diketik di sana tidak dikirim atau disimpan.",
+        "Situs ini disajikan melalui GitHub Pages. GitHub dapat mencatat alamat IP pengunjung untuk keperluan keamanan menurut kebijakan privasinya sendiri.",
+        "Tautan ke situs lain tunduk pada kebijakan privasi situs tersebut.",
+      ],
+    },
+    accessibility: {
+      title: "Aksesibilitas",
+      paragraphs: [
+        "Situs ini dirancang agar dapat dibaca dan dipakai oleh sebanyak mungkin orang, pada layar kecil maupun besar.",
+        "Menu, pencarian, tab, dan galeri dapat dijalankan dengan papan tik. Foto yang memuat informasi memiliki teks alternatif, dan gerak dikurangi bila perangkat Anda memintanya.",
+        "Situs ini belum diuji dengan pembaca layar. Hambatan yang belum ditemukan mungkin masih ada.",
+      ],
+    },
     overview: "Ikhtisar",
     overviewText: "Pimpinan dan susunan kabinet",
     administration: {
@@ -187,10 +240,7 @@ const id = {
 export type UiStrings = typeof id;
 
 const en: UiStrings = {
-  notice: "Official Website of the Government of Indonesia — Presidential Palace",
-  prototype: "Prototype",
-  prototypeNote:
-    "Design prototype. Not yet authorised as an official channel. See presidenri.go.id for official information.",
+  notice: "Republic of Indonesia • Presidential Palace",
   skip: "Skip to content",
   brand: "Presidential Palace",
   country: "Republic of Indonesia",
@@ -250,7 +300,6 @@ const en: UiStrings = {
   },
   archive: {
     title: "Briefing Room",
-    text: "Official documents, fact sheets and remarks.",
     filter: "Filter by type",
     all: "All",
     search: "Search documents",
@@ -263,7 +312,7 @@ const en: UiStrings = {
   },
   gallery: {
     title: "Palace & Culture",
-    credits: "Photo credits",
+    credits: "Photo Credits",
     creditsText: "All photographs come from Wikimedia Commons. They are resized and cropped to fit the layout.",
     publicDomain: "Public domain",
   },
@@ -275,11 +324,14 @@ const en: UiStrings = {
     president: "The President",
     vicePresident: "The Vice President",
     regulations: "State Secretariat legal database",
-    complaints: "Lapor! public complaints",
     officialSite: "The President’s official site",
+    complaints: "Lapor! public complaints",
     address: "Jalan Medan Merdeka Utara, Central Jakarta",
-    rights: "Copyright © 2026 Presidential Palace of the Republic of Indonesia",
-    builtBy: "Prototype built by",
+    rights: "© 2026 Red and White Cabinet",
+    legal: "Site information",
+    author: "Site author",
+    builtBy: "Independent design project by",
+    disclosure: "Not an official government website.",
   },
   newsletter: {
     title: "News from the Palace",
@@ -287,10 +339,64 @@ const en: UiStrings = {
     label: "Email address",
     placeholder: "name@example.com",
     submit: "Subscribe",
-    done: "This service is not active in the prototype. Your address was not sent or stored.",
+    done: "This service is not active yet. Your address was not sent or stored.",
   },
-  detail: { back: "Back to home", source: "Source", milestones: "Timeline" },
+  detail: { back: "Back to home", source: "Source", references: "Official references", milestones: "Timeline" },
   pages: {
+    archive: {
+      title: "Archive",
+      text: "Every document on this site by year, with links to the sources.",
+    },
+    jdih: {
+      title: "State Secretariat Legal Database",
+      paragraphs: [
+        "The National Legal Documentation and Information Network (JDIHN) is a shared system for managing legal documents and providing legal information. It is based on Presidential Regulation 33/2012.",
+        "Its members include the legal units of ministries, agencies and regional governments. The Ministry of State Secretariat runs its own database, JDIH, which holds regulations, decrees, instructions, court rulings, monographs and legal articles.",
+        "The list below covers only the regulations cited on this site. The full texts and their current status are available from the official sources, in Indonesian.",
+      ],
+      list: "Regulations cited",
+    },
+    officialSite: {
+      title: "The President’s Official Site",
+      paragraphs: [
+        "This is not the President’s official site. Official statements, press releases and schedules are published through the government channels below.",
+        "Check the web address and the account name before you trust or share information issued in the President’s name.",
+      ],
+    },
+    complaints: {
+      title: "Lapor! Public Complaints",
+      paragraphs: [
+        "SP4N-LAPOR! is the government’s official service for submitting complaints, suggestions and requests for information about public services, both national and regional.",
+        "It is run by the Ministry of Administrative and Bureaucratic Reform (PANRB), the Ministry of Home Affairs, the Ministry of Communication and Digital Affairs, the Executive Office of the President and the Ombudsman. PANRB Ministerial Regulation 5/2025 sets the technical guidelines.",
+        "This site does not accept reports. Send yours directly through lapor.go.id, the LAPOR! app, or by SMS to 1708 in Indonesia. You can choose to report anonymously.",
+      ],
+      list: "How a report is handled",
+      steps: [
+        "Write a clear and complete report.",
+        "Within 3 days, the report is verified and passed to the responsible agency.",
+        "Within 5 days, the agency follows up and replies.",
+        "You can respond to the agency’s reply within 10 days.",
+        "The report is followed up until it is resolved.",
+      ],
+      note: "Steps and time limits as stated on the LAPOR! website on 23 December 2026.",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      paragraphs: [
+        "This site does not ask you to register, sets no cookies, and carries no analytics or advertising.",
+        "The newsletter form is not active yet. An email address typed there is not sent or stored.",
+        "The site is served through GitHub Pages. GitHub may log visitors’ IP addresses for security purposes under its own privacy policy.",
+        "Links to other sites are covered by the privacy policies of those sites.",
+      ],
+    },
+    accessibility: {
+      title: "Accessibility",
+      paragraphs: [
+        "This site is designed to be read and used by as many people as possible, on small and large screens.",
+        "The menu, search, tabs and gallery work from the keyboard. Photographs that carry information have alternative text, and motion is reduced when your device asks for it.",
+        "The site has not been tested with a screen reader. Barriers that have not been found may remain.",
+      ],
+    },
     overview: "Overview",
     overviewText: "Leadership and the cabinet",
     administration: {

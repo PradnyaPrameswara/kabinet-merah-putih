@@ -1,0 +1,24 @@
+---
+import PageTopper from "@/components/PageTopper.astro";
+import { UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Lang } from "@/types";
+
+interface Props {
+  lang: Lang;
+  page: "privacy" | "accessibility";
+}
+
+const { lang, page } = Astro.props;
+const ui = UI[lang];
+const { title, paragraphs } = ui.pages[page];
+---
+
+<BaseLayout title={`${title} | ${ui.brand}`} description={paragraphs[0] ?? title} lang={lang}>
+  <PageTopper title={title} />
+  <div class="container-page py-16 lg:py-24">
+    <div class="measure prose-state">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</BaseLayout>

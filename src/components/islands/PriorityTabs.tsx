@@ -18,15 +18,14 @@ export function PriorityTabs({ panels, label, sourceLabel }: PriorityTabsProps) 
     <Tabs defaultValue={panels[0]?.id} className="gap-0">
       <div className="overflow-x-auto [scrollbar-width:none]">
         <TabsList
-          variant="line"
           aria-label={label}
-          className="mx-auto flex h-auto w-max gap-8 px-5 py-0 group-data-[orientation=horizontal]/tabs:h-auto md:px-10"
+          className="mx-auto flex w-max gap-8 px-5 py-0 md:px-10"
         >
           {panels.map((panel) => (
             <TabsTrigger
               key={panel.id}
               value={panel.id}
-              className="caps min-h-12 flex-none px-0 text-xs text-muted-foreground transition-colors after:bg-crimson group-data-[orientation=horizontal]/tabs:after:bottom-0"
+              className="caps min-h-12 flex-none px-0 text-xs text-muted-foreground after:bg-crimson"
             >
               {panel.tab}
             </TabsTrigger>

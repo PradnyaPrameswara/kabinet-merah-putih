@@ -66,15 +66,9 @@ importers:
       '@oxlint/plugins':
         specifier: 1.99.0
         version: 1.99.0
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
-      '@types/react-dom':
-        specifier: ^19.3.0
-        version: 19.3.0(@types/react@19.3.4)
       oxlint:
         specifier: 1.99.0
         version: 1.99.0
@@ -4285,6 +4279,7 @@ snapshots:
   '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
+    optional: true
 
   '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
@@ -5218,7 +5213,8 @@ snapshots:
 
   uncrypto@0.1.3: {}
 
-  undici-types@8.9.0: {}
+  undici-types@8.9.0:
+    optional: true
 
   undici@8.14.1: {}
 

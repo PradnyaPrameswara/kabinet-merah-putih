@@ -63,7 +63,7 @@ export interface OptimizedImage {
   alt: string;
 }
 
-export interface PriorityMetric {
+interface PriorityMetric {
   value: string;
   label: string;
   sourceUrl: string;

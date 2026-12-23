@@ -1,10 +1,6 @@
-import {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-} from "@ui-sdk/react/segmented-control";
-import { useMemo, useState, type ChangeEvent, type ReactNode } from "react";
+import { useState, type ChangeEvent, type ReactNode } from "react";
 import { DocumentMeta } from "@/components/DocumentMeta";
+import { FilterTabs } from "@/components/islands/FilterTabs";
 import { Input } from "@/components/ui/input";
 import type { UiStrings } from "@/data/ui";
 import type { ArchiveItem, FilterOption } from "@/types";
@@ -27,19 +23,14 @@ export function BriefingArchive({ items, filters, labels, heading: Heading = "h2
   const term = query.trim().toLowerCase();
   const isUnfiltered = category === ALL && term === "";
 
-  const visible = useMemo<ArchiveItem[]>(
-    () =>
-      items.filter(
-        (item) =>
-          (category === ALL || item.category === category) &&
-          `${item.title} ${item.summary}`.toLowerCase().includes(term),
-      ),
-    [items, category, term],
+  const visible = items.filter(
+    (item) =>
+      (category === ALL || item.category === category) &&
+      `${item.title} ${item.summary}`.toLowerCase().includes(term),
   );
 
   const listed = isUnfiltered ? visible.filter((item) => item.id !== leadId) : visible;
 
-  const handleCategory = (next: string | null): void => setCategory(next ?? ALL);
   const handleQuery = (event: ChangeEvent<HTMLInputElement>): void => setQuery(event.target.value);
 
   return (
@@ -56,26 +47,13 @@ export function BriefingArchive({ items, filters, labels, heading: Heading = "h2
             className="mx-auto mt-10 h-16 max-w-[30rem] border-0 bg-slate-200 px-5 text-base text-foreground shadow-none placeholder:text-slate-600"
           />
         </div>
-        <div className="mt-10 overflow-x-auto [scrollbar-width:none]">
-          <div className="mx-auto w-max px-5">
-            <SegmentedControl
-              aria-label={labels.filter}
-              value={category}
-              onValueChange={handleCategory}
-              className="filter-tabs"
-            >
-              <SegmentedControlIndicator />
-              {[{ value: ALL, label: labels.all }, ...filters].map((filter) => (
-                <SegmentedControlItem
-                  key={filter.value}
-                  value={filter.value}
-                  className="caps flex min-h-14 cursor-pointer items-center px-5 whitespace-nowrap text-slate-300 transition-colors duration-150 hover:text-white data-checked:text-white xl:px-7"
-                >
-                  {filter.label}
-                </SegmentedControlItem>
-              ))}
-            </SegmentedControl>
-          </div>
+        <div className="mt-10">
+          <FilterTabs
+            label={labels.filter}
+            options={[{ value: ALL, label: labels.all }, ...filters]}
+            value={category}
+            onChange={setCategory}
+          />
         </div>
       </div>
 
