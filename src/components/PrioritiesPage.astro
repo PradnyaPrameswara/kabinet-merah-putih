@@ -1,7 +1,9 @@
 ---
 import { getCollection, getEntries } from "astro:content";
+import { DocumentMeta } from "@/components/DocumentMeta";
 import Photo from "@/components/Photo.astro";
 import { toDocumentItem } from "@/data/documentItems";
+import { getPhoto } from "@/data/photos";
 import { UI } from "@/data/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Lang } from "@/types";
@@ -17,131 +19,78 @@ const page = ui.pages.priorities;
 const entries = (await getCollection("priorities")).sort((a, b) => a.data.order - b.data.order);
 
 const chapters = await Promise.all(
-  entries.map(async ({ id, data }, index) => {
-    const [related, morePhotos] = await Promise.all([getEntries(data.related), getEntries(data.morePhotos)]);
+  entries.map(async ({ id, data }) => {
+    const [related, cover] = await Promise.all([getEntries(data.related), getPhoto(data.cover.id)]);
 
-    return {
-      id,
-      data,
-      number: String(index + 1).padStart(2, "0"),
-      dark: index % 2 === 0,
-      related: related.map((document) => toDocumentItem(document, lang)),
-      photos: [await getEntries([data.photo]), morePhotos].flat(),
-    };
+    return { id, data, cover, related: related.map((document) => toDocumentItem(document, lang)) };
   }),
 );
 ---
 
 <BaseLayout title={`${page.title} | ${ui.brand}`} description={page.statement} lang={lang}>
-  <header class="pt-24 lg:pt-40">
-    <div class="container-page text-center">
-      <p data-enter class="caps text-crimson">{page.title}</p>
-      <h1 data-enter class="mx-auto mt-7 max-w-6xl text-display lg:text-[6rem]">{page.statement}</h1>
-    </div>
-    <nav data-enter aria-label={page.strip} class="mt-24 border-t lg:mt-40">
-      <ol class="grid grid-cols-2 lg:grid-cols-4">
-        {
-          chapters.map((chapter) => (
-            <li class="border-slate-300 not-last:border-r max-lg:border-t max-lg:nth-2:border-r-0">
-              <a
-                href={`#${chapter.id}`}
-                class="group flex h-full flex-col gap-3 px-5 py-6 transition-colors duration-150 hover:bg-card md:px-10 lg:min-h-36"
-              >
-                <span class="font-mono text-sm text-crimson">{chapter.number}</span>
-                <span class="headline-link leading-snug">{chapter.data.tab[lang]}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
+  <header class="container-page py-20 text-center lg:py-28">
+    <h1 data-enter class="mx-auto max-w-5xl text-display">{page.statement}</h1>
   </header>
 
   {
-    chapters.map(({ id, data, number, dark, related, photos }) => {
-      const muted = dark ? "text-slate-300" : "text-muted-foreground";
-      const line = dark ? "divide-white/20 border-white/20" : "divide-slate-300 border-slate-300";
-
-      return (
-        <section
-          id={id}
-          class:list={["grid lg:min-h-[calc(100svh-var(--header-height))] lg:grid-cols-2", dark ? "bg-primary text-white" : "border-t"]}
-        >
-          <div class="px-5 pt-16 pb-10 md:px-10 lg:py-16">
-            <div class="lg:sticky lg:top-[calc(var(--header-height)+4rem)]">
-              <p class:list={["flex items-center gap-4 font-mono text-sm", dark ? "text-gold-bright" : "text-crimson"]}>
-                {number}
-                <span data-rule aria-hidden="true" class="h-px w-24 bg-current" />
-              </p>
-              <h2 class="mt-8 max-w-xl text-title">{data.heading[lang]}</h2>
-              <p class="caps mt-5">{data.tab[lang]}</p>
-              <p class:list={["mt-6 max-w-lg text-lg leading-relaxed", dark ? "text-slate-200" : "text-slate-700"]}>
-                {data.summary[lang]}
-              </p>
-              <dl class="mt-10 grid max-w-lg grid-cols-2 gap-8">
-                {data.metrics.map((metric) => (
-                  <div class="flex flex-col-reverse justify-end">
-                    <dt class:list={["mt-2 text-sm leading-relaxed", muted]}>
-                      {metric.label[lang]}.{" "}
-                      <a href={metric.sourceUrl} class="whitespace-nowrap underline underline-offset-4">
-                        {ui.priorities.source}
-                      </a>
-                    </dt>
-                    <dd class:list={["text-4xl tracking-tight tabular-nums", dark ? "text-gold-bright" : "text-crimson"]}>
-                      {metric.value[lang]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+    chapters.map(({ id, data, cover, related }, index) => (
+      <section id={id}>
+        <div class="relative isolate flex h-[28rem] items-end overflow-hidden bg-primary text-white lg:h-[37.5rem]">
+          <div class="absolute inset-0 -z-20">
+            <div data-settle class="h-full">
+              <Photo
+                id={cover.id}
+                lang={lang}
+                widths={[800, 1280, 1920]}
+                sizes="(max-width: 48rem) 45rem, 100vw"
+                priority={index === 0}
+                class="h-full w-full object-cover"
+              />
             </div>
           </div>
-
-          <div>
-            {photos.map((photo, index) => (
-              <figure class:list={["relative overflow-hidden", index > 0 && "mt-1"]}>
-                <div data-settle>
-                  <Photo
-                    id={photo.id}
-                    lang={lang}
-                    widths={[640, 960, 1400]}
-                    sizes="(min-width: 64rem) 50vw, 100vw"
-                    decorative
-                    class={`w-full object-cover ${index === 0 ? "aspect-[4/5] max-lg:aspect-[4/3]" : "aspect-[3/2]"} ${data.crop === "top" ? "object-[50%_30%]" : "object-center"}`}
-                  />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-primary/90 via-primary/30 to-primary/10" />
+          <div class="container-page pb-10 lg:pb-14">
+            <h2 class="max-w-3xl text-title">{data.heading[lang]}</h2>
+          </div>
+        </div>
+        <div class="container-page grid gap-14 pt-14 pb-20 lg:grid-cols-2 lg:gap-20 lg:pt-20 lg:pb-28">
+          <div data-reveal>
+            <h3 class="caps">{data.tab[lang]}</h3>
+            <p class="mt-5 text-lg leading-relaxed text-slate-700">{data.summary[lang]}</p>
+            <ul class="mt-6 list-disc space-y-2 pl-5 text-lg text-slate-700">
+              {data.points.map((point) => (
+                <li>{point[lang]}</li>
+              ))}
+            </ul>
+            <dl class="mt-10 space-y-4">
+              {data.metrics.map((metric) => (
+                <div class="grid grid-cols-[8.5rem_1fr] items-baseline gap-4">
+                  <dt class="order-last text-sm leading-relaxed text-muted-foreground">
+                    {metric.label[lang]}.{" "}
+                    <a href={metric.sourceUrl} class="whitespace-nowrap underline underline-offset-4">
+                      {ui.priorities.source}
+                    </a>
+                  </dt>
+                  <dd class="font-serif text-item">{metric.value[lang]}</dd>
                 </div>
-                <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-primary/90 to-transparent px-5 pt-12 pb-4 text-sm text-white">
-                  {photo.data.alt[lang]}
-                </figcaption>
-              </figure>
-            ))}
-            <div class="grid gap-12 px-5 py-12 md:px-10 lg:py-16">
-              <div data-reveal>
-                <h3 class="caps">{page.highlights}</h3>
-                <ul class:list={["mt-4 divide-y border-y", line]}>
-                  {data.points.map((point) => (
-                    <li class="py-4 text-lg">{point[lang]}</li>
-                  ))}
-                </ul>
-              </div>
-              <div data-reveal>
-                <h3 class="caps">{page.related}</h3>
-                <ul class:list={["mt-4 divide-y border-y", line]}>
-                  {related.map((item) => (
-                    <li class="py-4">
-                      <a href={item.href} class="headline-link font-serif text-item">
-                        {item.title}
-                      </a>
-                      <p class:list={["mt-1.5 text-sm", muted]}>
-                        {item.categoryLabel}, <time datetime={item.isoDate}>{item.date}</time>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
-        </section>
-      );
-    })
+          <div data-reveal>
+            <h3 class="caps">{page.related}</h3>
+            <ul class="mt-5 space-y-7">
+              {related.map((item) => (
+                <li>
+                  <a href={item.href} class="group block">
+                    <span class="headline-link font-serif text-item">{item.title}</span>
+                    <DocumentMeta label={item.categoryLabel} date={item.date} isoDate={item.isoDate} className="mt-2" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
   }
 </BaseLayout>

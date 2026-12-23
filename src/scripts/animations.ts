@@ -98,19 +98,6 @@ function enterPage(): void {
   );
 }
 
-/* Rules draw from the left, like a line set on a page. */
-function drawRules(): void {
-  for (const rule of gsap.utils.toArray<HTMLElement>("[data-rule]")) {
-    gsap.from(rule, {
-      scaleX: 0,
-      transformOrigin: "left center",
-      duration: 0.5,
-      ease: "power3.out",
-      scrollTrigger: { trigger: rule, start: "top 90%", once: true },
-    });
-  }
-}
-
 /* Photographs settle into their frame. They stay visible throughout. */
 function settleImages(): void {
   for (const frame of gsap.utils.toArray<HTMLElement>("[data-settle]")) {
@@ -149,7 +136,6 @@ export function initAnimations(): void {
     revealOnScroll();
     parallaxImages();
     enterPage();
-    drawRules();
     settleImages();
     cascadeGroups();
   });

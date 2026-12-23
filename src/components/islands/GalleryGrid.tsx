@@ -9,7 +9,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { UiStrings } from "@/data/ui";
-import type { GalleryCategory, GalleryPhoto, GalleryFrame } from "@/types";
+import type { GalleryCategory, GalleryPhoto } from "@/types";
 
 interface GalleryGridProps {
   photos: GalleryPhoto[];
@@ -20,8 +20,6 @@ interface GalleryGridProps {
 
 interface TileProps {
   photo: GalleryPhoto;
-  className: string;
-  sizes: string;
   openLabel: string;
   eager: boolean;
   onOpen: () => void;
@@ -32,17 +30,9 @@ type Filter = "all" | GalleryCategory;
 
 const FILTERS: Filter[] = ["all", "presidency", "palaces", "occasions", "people"];
 
-const FRAMES: Record<GalleryFrame, string> = {
-  portrait: "aspect-[4/5]",
-  tall: "aspect-[2/3]",
-  square: "aspect-square",
-  landscape: "aspect-[3/2]",
-  wide: "aspect-[16/9]",
-};
-
 const pad = (value: number): string => String(value).padStart(2, "0");
 
-function Tile({ photo, className, sizes, openLabel, eager, onOpen, register }: TileProps) {
+function Tile({ photo, openLabel, eager, onOpen, register }: TileProps) {
   return (
     <button
       type="button"
@@ -51,13 +41,13 @@ function Tile({ photo, className, sizes, openLabel, eager, onOpen, register }: T
       aria-label={`${openLabel}: ${photo.alt}`}
       className={cn(
         "group relative block w-full cursor-zoom-in overflow-hidden bg-secondary focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-gold-bright",
-        className,
+        photo.tile.height > photo.tile.width ? "aspect-[4/5]" : "aspect-[3/2]",
       )}
     >
       <img
         src={photo.tile.src}
         srcSet={photo.tile.srcSet}
-        sizes={sizes}
+        sizes="(min-width: 80rem) 37rem, (min-width: 40rem) 50vw, 100vw"
         width={photo.tile.width}
         height={photo.tile.height}
         alt=""
@@ -105,67 +95,44 @@ export function GalleryGrid({ photos, creditsHref, closeLabel, labels }: Gallery
     tiles.current[index]?.focus();
   };
 
-  const renderTile = (item: GalleryPhoto, position: number, className: string, sizes: string) => (
-    <Tile
-      key={item.id}
-      photo={item}
-      className={className}
-      sizes={sizes}
-      openLabel={labels.open}
-      eager={position < 4}
-      onOpen={() => show(position)}
-      register={(element) => {
-        tiles.current[position] = element;
-      }}
-    />
-  );
-
-  const [feature, ...wall] = shown;
-
   return (
     <>
-      <header className="container-wide flex flex-col gap-8 pt-12 lg:flex-row lg:items-end lg:justify-between lg:pt-16">
-        <div>
-          <p className="caps text-muted-foreground">{labels.kicker}</p>
-          <h1 className="mt-3 flex items-start gap-4 text-display">
-            {labels.title}
-            <span aria-live="polite" className="mt-[0.6em] font-mono text-sm tracking-normal text-muted-foreground">
-              {shown.length} {labels.count}
-            </span>
-          </h1>
-        </div>
-        <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:mx-0 lg:px-0">
+      <div className="container-page py-14 lg:py-20">
+        <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
           <SegmentedControl
             aria-label={labels.filter}
             value={filter}
             onValueChange={handleFilter}
-            className="filter-tabs filter-tabs-light gap-7"
+            className="filter-tabs filter-tabs-solid"
           >
             <SegmentedControlIndicator />
             {FILTERS.map((value) => (
               <SegmentedControlItem
                 key={value}
                 value={value}
-                className="flex min-h-11 cursor-pointer items-center text-sm whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground data-checked:text-foreground"
+                className="caps flex min-h-11 cursor-pointer items-center px-4 whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground data-checked:text-white"
               >
                 {labels.categories[value]}
               </SegmentedControlItem>
             ))}
           </SegmentedControl>
         </div>
-      </header>
-
-      <div className="mt-8 px-1 pb-20 lg:mt-10 lg:pb-28">
-        {feature && renderTile(feature, 0, "aspect-[4/3] md:aspect-[21/9]", "100vw")}
-        <div className="mt-1 columns-1 gap-1 sm:columns-2 lg:columns-3">
-          {wall.map((item, position) =>
-            renderTile(
-              item,
-              position + 1,
-              cn("mb-1 break-inside-avoid", FRAMES[item.frame]),
-              "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw",
-            ),
-          )}
+        <p aria-live="polite" className="sr-only">
+          {shown.length} {labels.count}
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-7">
+          {shown.map((item, position) => (
+            <Tile
+              key={item.id}
+              photo={item}
+              openLabel={labels.open}
+              eager={position < 2}
+              onOpen={() => show(position)}
+              register={(element) => {
+                tiles.current[position] = element;
+              }}
+            />
+          ))}
         </div>
       </div>
 
@@ -208,7 +175,7 @@ export function GalleryGrid({ photos, creditsHref, closeLabel, labels }: Gallery
                   variant="ghost"
                   aria-label={labels.previous}
                   onClick={() => step(-1)}
-                  className="size-11 border border-white/50 hover:bg-white/10 hover:text-white"
+                  className="size-11 hover:bg-white/10 hover:text-white"
                 >
                   <ChevronLeftIcon className="size-5" />
                 </Button>
@@ -216,7 +183,7 @@ export function GalleryGrid({ photos, creditsHref, closeLabel, labels }: Gallery
                   variant="ghost"
                   aria-label={labels.next}
                   onClick={() => step(1)}
-                  className="size-11 border border-white/50 hover:bg-white/10 hover:text-white"
+                  className="size-11 hover:bg-white/10 hover:text-white"
                 >
                   <ChevronRightIcon className="size-5" />
                 </Button>

@@ -20,10 +20,10 @@ const ui = UI[lang];
     <p class="max-w-2xl text-lg text-slate-700">
       {ui.gallery.creditsText}
     </p>
-    <ul class="mt-10 divide-y border-y">
+    <ul class="mt-12 space-y-6">
       {
         photos.map(({ data }) => (
-          <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr_10rem] md:gap-6">
+          <li class="grid gap-1 md:grid-cols-[1fr_1fr_10rem] md:gap-6">
             <a href={data.page} class="underline underline-offset-4">{data.alt[lang]}</a>
             <span class="text-muted-foreground">{data.author}</span>
             {data.licenseUrl ? (

@@ -35,17 +35,13 @@ export interface DocumentItem extends ArchiveItem {
   number?: string;
   sourceUrl: string;
   sourceName: string;
-  thumbnail?: OptimizedImage;
 }
 
 export type GalleryCategory = "presidency" | "palaces" | "occasions" | "people";
 
-export type GalleryFrame = "portrait" | "tall" | "square" | "landscape" | "wide";
-
 export interface GalleryPhoto {
   id: string;
   category: GalleryCategory;
-  frame: GalleryFrame;
   alt: string;
   author: string;
   license: string;

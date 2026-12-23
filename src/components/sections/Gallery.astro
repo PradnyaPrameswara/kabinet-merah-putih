@@ -30,11 +30,11 @@ const captioned = await Promise.all(
 );
 ---
 
-<section id="istana-merdeka" class="border-t">
-  <div class="container-page grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
+<section id="istana-merdeka">
+  <div class="container-page grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
     <div data-reveal class="overflow-hidden lg:col-span-7">
       <Photo
-        id="istana-merdeka-dekat"
+        id="upacara-kemerdekaan"
         lang={lang}
         widths={[640, 960, 1400]}
         sizes="(min-width: 64rem) 55vw, 100vw"
@@ -45,21 +45,11 @@ const captioned = await Promise.all(
     <div data-reveal class="lg:col-span-5">
       <h2 class="text-title">{palace.title}</h2>
       <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{palace.text}</p>
-      <dl class="mt-8 divide-y border-y">
-        {
-          palace.facts.map((fact) => (
-            <div class="flex items-baseline justify-between gap-4 py-4">
-              <dt class="text-muted-foreground">{fact.label}</dt>
-              <dd class="text-2xl tracking-tight whitespace-nowrap tabular-nums">{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </div>
 </section>
 
-<section id="galeri" class="border-t pt-20 lg:pt-24">
+<section id="galeri" class="pt-4">
   <div class="container-page">
     <SectionHeading title={gallery.title} />
   </div>

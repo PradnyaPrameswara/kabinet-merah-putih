@@ -69,7 +69,7 @@ export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps)
           <p className="py-4 text-muted-foreground">{labels.empty}</p>
         )}
         {results.length > 0 && (
-          <ul className="divide-y border-t">
+          <ul>
             {results.slice(0, MAX_RESULTS).map((entry) => (
               <li key={entry.href}>
                 <DialogClose asChild>

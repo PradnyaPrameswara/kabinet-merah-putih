@@ -36,6 +36,8 @@ Items that need a human decision before this site goes public. Last reviewed 23 
 - [ ] **Palace rooms and history** (`palace.json`, `/istana-merdeka/`). From English Wikipedia. Some press reports credit the Drossaers firm as contractor, not designer. Confirm where the heirloom flag is kept today.
 - [ ] **Public visits** (`pages.palace.visit` in `src/data/ui.ts`). Visiting hours are shown as not confirmed. Rules come from one news article of 21 April 2026. Confirm schedule, address for requests and current status with the State Secretariat.
 - [ ] **Photo dates in the gallery.** Taken from Wikimedia Commons metadata. The photo of the 81st TNI anniversary shows no date there because Commons says 1 October 2026 and the caption says 5 October.
+- [ ] **Photos of earlier events.** `/istana-merdeka/` shows President Joko Widodo receiving an ambassador (2020), the homepage shows the 2021 Independence Day ceremony, and `/prioritas/` shows Tanjung Priok in 2006. Alt text gives the dates; the first also has a visible caption. Replace them with current official photos where possible.
+- [ ] **Air Force honour guard photo.** Commons says "at the palace", 17 August 2026, without naming which palace. Confirm.
 - [ ] **English text.** Written for the prototype. Needs review by a professional translator, especially titles of regulations.
 
 ## Before going live

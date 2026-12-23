@@ -17,7 +17,6 @@ const { hero } = UI[lang];
   data-hero
   class="relative isolate -mt-(--header-height) flex min-h-[calc(100svh-2rem)] items-end overflow-hidden bg-primary text-white"
 >
-  <div data-header-sentinel class="absolute top-0 h-24 w-px"></div>
   <div class="absolute inset-0 -z-20">
     <div data-hero-image class="h-full">
       <Photo
@@ -30,8 +29,8 @@ const { hero } = UI[lang];
       />
     </div>
   </div>
-  <div class="absolute inset-0 -z-10 bg-linear-to-t from-primary from-10% via-primary/70 via-50% to-primary/30"></div>
-  <div class="absolute inset-x-0 top-0 -z-10 h-56 bg-linear-to-b from-primary/80 to-transparent"></div>
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-primary/95 via-primary/55 via-45% to-primary/20"></div>
+  <div class="absolute inset-x-0 top-0 -z-10 h-56 bg-linear-to-b from-primary/70 to-transparent"></div>
 
   <div class="container-page pt-56 pb-14 text-center lg:pb-20">
     <p data-hero-item class="caps">{hero.eyebrow}</p>
