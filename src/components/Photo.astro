@@ -24,8 +24,10 @@ const { src, alt } = (await getPhoto(id)).data;
   alt={decorative ? "" : alt[lang]}
   widths={widths}
   sizes={sizes}
+  format="webp"
   class={className}
   loading={priority ? "eager" : "lazy"}
+  decoding={priority ? "sync" : "async"}
   fetchpriority={priority ? "high" : "auto"}
   data-parallax={parallax ? "" : undefined}
 />

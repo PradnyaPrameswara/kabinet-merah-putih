@@ -24,10 +24,10 @@ const ui = UI[lang];
       {
         photos.map(({ data }) => (
           <li class="grid gap-1 md:grid-cols-[1fr_1fr_10rem] md:gap-6">
-            <a href={data.page} class="underline underline-offset-4">{data.alt[lang]}</a>
+            <a href={data.page} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{data.alt[lang]}</a>
             <span class="text-muted-foreground">{data.author}</span>
             {data.licenseUrl ? (
-              <a href={data.licenseUrl} class="underline underline-offset-4">{data.license}</a>
+              <a href={data.licenseUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{data.license}</a>
             ) : (
               <span>{ui.gallery.publicDomain}</span>
             )}

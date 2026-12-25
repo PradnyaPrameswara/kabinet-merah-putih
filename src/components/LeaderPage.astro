@@ -1,7 +1,9 @@
 ---
+import { getImage } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import Photo from "@/components/Photo.astro";
 import { getLocalizedBody } from "@/data/documents";
+import { getPhoto } from "@/data/photos";
 import { homePath, UI } from "@/data/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Lang } from "@/types";
@@ -14,10 +16,32 @@ interface Props {
 const { leader, lang } = Astro.props;
 const { data } = leader;
 const { Content } = await render(await getLocalizedBody(leader, lang));
+const photo = await getPhoto(data.photo.id);
+const ogImage = await getImage({ src: photo.data.src, width: 1200, format: "webp" });
 const ui = UI[lang];
+const siteOrigin = Astro.site ?? new URL("https://kabinetmerahputih.web.id");
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  inLanguage: lang,
+  mainEntity: {
+    "@type": "Person",
+    name: data.name,
+    jobTitle: data.office[lang],
+    description: data.summary[lang],
+    image: new URL(ogImage.src, siteOrigin).href,
+  },
+});
 ---
 
-<BaseLayout title={`${data.name} | ${ui.brand}`} description={data.summary[lang]} lang={lang}>
+<BaseLayout
+  title={`${data.name} | ${ui.brand}`}
+  description={data.summary[lang]}
+  lang={lang}
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
   <article class="container-page grid gap-12 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
     <div class="lg:col-span-5">
       <Photo
@@ -45,7 +69,7 @@ const ui = UI[lang];
         }
       </dl>
       <p class="mt-10 text-sm text-muted-foreground">
-        {ui.detail.source}:{" "}<a href={data.source.url} class="underline underline-offset-4">{data.source.name}</a>
+        {ui.detail.source}:{" "}<a href={data.source.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{data.source.name}</a>
       </p>
       <a href={`${homePath(lang)}#administrasi`} class="caps mt-8 inline-block underline underline-offset-6">{ui.detail.back}</a>
     </div>

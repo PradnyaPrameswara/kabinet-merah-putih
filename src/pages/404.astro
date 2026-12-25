@@ -1,0 +1,42 @@
+---
+import { cn } from "cn";
+import PageTopper from "@/components/PageTopper.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { pagePath } from "@/data/routes";
+import { homePath, UI } from "@/data/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const ui = UI.id;
+const { notFound } = ui.pages;
+const enNotFound = UI.en.pages.notFound;
+---
+
+<BaseLayout title={`404 — ${notFound.title} | ${ui.brand}`} description={notFound.text} lang="id" noindex>
+  <PageTopper title={notFound.title}>
+    <p slot="after" class="mt-4 font-mono text-sm tracking-widest text-slate-300">
+      {notFound.code}
+    </p>
+  </PageTopper>
+
+  <section class="container-page py-16 lg:py-24">
+    <div class="measure text-center">
+      <p class="text-lg leading-relaxed text-slate-700">{notFound.text}</p>
+      <p lang="en" class="mt-4 text-base leading-relaxed text-muted-foreground">{enNotFound.text}</p>
+
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={homePath("id")} class={cn(buttonVariants({ size: "lg" }), "caps h-12 text-xs")}>
+          {notFound.home}
+        </a>
+        <a href={pagePath("news", "id")} class={cn(buttonVariants({ size: "lg", variant: "outline" }), "caps h-12 text-xs")}>
+          {notFound.news}
+        </a>
+        <a href={pagePath("archive", "id")} class={cn(buttonVariants({ size: "lg", variant: "outline" }), "caps h-12 text-xs")}>
+          {notFound.archive}
+        </a>
+        <a href={homePath("en")} hreflang="en" lang="en" class={cn(buttonVariants({ size: "lg", variant: "outline" }), "caps h-12 text-xs")}>
+          {notFound.english}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

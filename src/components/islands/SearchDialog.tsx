@@ -15,15 +15,36 @@ import type { UiStrings } from "@/data/ui";
 import type { SearchEntry } from "@/types";
 
 interface SearchDialogProps {
-  entries: SearchEntry[];
+  indexUrl: string;
   labels: UiStrings["search"];
   closeLabel: string;
 }
 
 const MAX_RESULTS = 6;
+const indexCache = new Map<string, SearchEntry[]>();
 
-export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps) {
+async function loadSearchIndex(indexUrl: string): Promise<SearchEntry[]> {
+  const cached = indexCache.get(indexUrl);
+
+  if (cached) return cached;
+
+  const response = await fetch(indexUrl);
+
+  if (!response.ok) return [];
+
+  // SAFETY: static build-time endpoint /search-{lang}.json always emits SearchEntry[].
+  const data = (await response.json()) as SearchEntry[];
+
+  if (!Array.isArray(data)) return [];
+
+  indexCache.set(indexUrl, data);
+
+  return data;
+}
+
+export function SearchDialog({ indexUrl, labels, closeLabel }: SearchDialogProps) {
   const [query, setQuery] = useState<string>("");
+  const [entries, setEntries] = useState<SearchEntry[]>(() => indexCache.get(indexUrl) ?? []);
 
   const term = query.trim().toLowerCase();
 
@@ -34,7 +55,17 @@ export function SearchDialog({ entries, labels, closeLabel }: SearchDialogProps)
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => setQuery(event.target.value);
 
   const handleOpenChange = (open: boolean): void => {
-    if (!open) setQuery("");
+    if (!open) {
+      setQuery("");
+
+      return;
+    }
+
+    if (entries.length > 0) return;
+
+    void loadSearchIndex(indexUrl).then((loaded) => {
+      if (loaded.length > 0) setEntries(loaded);
+    });
   };
 
   return (
