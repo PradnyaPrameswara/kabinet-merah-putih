@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { documentPath, getAllDocuments } from "@/data/documents";
-import { PAGE_PATHS, pagePath } from "@/data/routes";
-import { creditsPath, homePath, leaderPath } from "@/data/ui";
+import { PAGE_PATHS } from "@/data/routes";
+import { creditsPath, homePath, leaderPath, withBase } from "@/data/ui";
 
 interface UrlPair {
   id: string;
@@ -32,11 +32,9 @@ export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL("https://kabinetmerahputih.web.id");
   const [documents, leaders] = await Promise.all([getAllDocuments(), getCollection("leaders")]);
 
-  const pageKeys = Object.keys(PAGE_PATHS) as (keyof typeof PAGE_PATHS)[];
-
   const pairs: UrlPair[] = [
     { id: homePath("id"), en: homePath("en") },
-    ...pageKeys.map((key) => ({ id: pagePath(key, "id"), en: pagePath(key, "en") })),
+    ...Object.values(PAGE_PATHS).map((paths) => ({ id: withBase(paths.id), en: withBase(paths.en) })),
     { id: creditsPath("id"), en: creditsPath("en") },
     ...leaders.map((leader) => ({ id: leaderPath(leader.id, "id"), en: leaderPath(leader.id, "en") })),
     ...documents.map((document) => ({

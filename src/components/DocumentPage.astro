@@ -26,7 +26,22 @@ const siteOrigin = Astro.site ?? new URL("https://kabinetmerahputih.web.id");
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
 const publishedTime = data.date.toISOString();
 
-const jsonLd = JSON.stringify({
+interface ArticleSchema {
+  "@context": string;
+  "@type": string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  inLanguage: Lang;
+  mainEntityOfPage: string;
+  image?: string;
+  publisher: {
+    "@type": string;
+    name: string;
+  };
+}
+
+const schema: ArticleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: data.title[lang],
@@ -34,12 +49,15 @@ const jsonLd = JSON.stringify({
   datePublished: publishedTime,
   inLanguage: lang,
   mainEntityOfPage: canonicalUrl,
-  ...(ogImage ? { image: new URL(ogImage.src, siteOrigin).href } : {}),
   publisher: {
     "@type": "Organization",
     name: `${ui.brand} ${ui.country}`,
   },
-});
+};
+
+if (ogImage) schema.image = new URL(ogImage.src, siteOrigin).href;
+
+const jsonLd = JSON.stringify(schema);
 ---
 
 <BaseLayout
