@@ -234,6 +234,15 @@ const id = {
       photographer: "Fotografer",
       license: "Kredit dan lisensi",
     },
+    notFound: {
+      code: "404",
+      title: "Halaman tidak ditemukan",
+      text: "Alamat yang Anda tuju tidak tersedia atau telah dipindahkan. Gunakan tautan di bawah untuk kembali ke beranda atau menelusuri dokumen resmi.",
+      home: "Kembali ke Beranda",
+      news: "Berita & Pers",
+      archive: "Arsip Dokumen",
+      english: "English homepage",
+    },
   },
 };
 
@@ -471,6 +480,15 @@ const en: UiStrings = {
       next: "Next photo",
       photographer: "Photographer",
       license: "Credit and licence",
+    },
+    notFound: {
+      code: "404",
+      title: "Page not found",
+      text: "The page you requested is unavailable or has moved. Use the links below to return to the homepage or browse published documents.",
+      home: "Back to Homepage",
+      news: "News & Press",
+      archive: "Document Archive",
+      english: "Beranda Bahasa Indonesia",
     },
   },
 };

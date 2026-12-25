@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import { DocumentMeta } from "@/components/DocumentMeta";
 import PageTopper from "@/components/PageTopper.astro";
@@ -19,17 +20,44 @@ const { document, lang } = Astro.props;
 const { data } = document;
 const { Content } = await render(await getLocalizedBody(document, lang));
 const photo = data.photo && (await getPhoto(data.photo.id));
+const ogImage = photo ? await getImage({ src: photo.data.src, width: 1200, format: "webp" }) : undefined;
 const ui = UI[lang];
+const siteOrigin = Astro.site ?? new URL("https://kabinetmerahputih.web.id");
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const publishedTime = data.date.toISOString();
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: data.title[lang],
+  description: data.summary[lang],
+  datePublished: publishedTime,
+  inLanguage: lang,
+  mainEntityOfPage: canonicalUrl,
+  ...(ogImage ? { image: new URL(ogImage.src, siteOrigin).href } : {}),
+  publisher: {
+    "@type": "Organization",
+    name: `${ui.brand} ${ui.country}`,
+  },
+});
 ---
 
-<BaseLayout title={`${data.title[lang]} | ${ui.brand}`} description={data.summary[lang]} lang={lang}>
+<BaseLayout
+  title={`${data.title[lang]} | ${ui.brand}`}
+  description={data.summary[lang]}
+  lang={lang}
+  ogType="article"
+  ogImage={ogImage?.src}
+  publishedTime={publishedTime}
+  jsonLd={jsonLd}
+>
   <article>
     <PageTopper title={data.title[lang]}>
       <DocumentMeta
         slot="after"
         label={CATEGORY_LABELS[data.category][lang]}
         date={formatDate(data.date, lang)}
-        isoDate={data.date.toISOString()}
+        isoDate={publishedTime}
         className="mt-6 justify-center text-slate-300"
       />
     </PageTopper>
@@ -46,7 +74,7 @@ const ui = UI[lang];
         <p class="text-xl leading-relaxed">{data.summary[lang]}</p>
         <div class="prose-state mt-8"><Content /></div>
         <p class="mt-10 text-sm text-muted-foreground">
-          {ui.detail.source}:{" "}<a href={data.source.url} class="underline underline-offset-4">{data.source.name}</a>
+          {ui.detail.source}:{" "}<a href={data.source.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">{data.source.name}</a>
         </p>
         <a href={`${homePath(lang)}#ruang-pers`} class="caps mt-8 inline-block underline underline-offset-6">{ui.detail.back}</a>
       </div>

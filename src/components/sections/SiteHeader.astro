@@ -1,16 +1,13 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import garuda from "@/assets/garuda.png";
 import { DesktopNav } from "@/components/islands/DesktopNav";
 import { MenuDrawer } from "@/components/islands/MenuDrawer";
 import { SearchDialog } from "@/components/islands/SearchDialog";
-import { CATEGORY_LABELS } from "@/data/categories";
-import { documentPath, getAllDocuments } from "@/data/documents";
 import { getNavigation } from "@/data/navigation";
 import { switchLanguagePath } from "@/data/routes";
-import { homePath, leaderPath, UI } from "@/data/ui";
-import type { Lang, SearchEntry } from "@/types";
+import { homePath, UI, withBase } from "@/data/ui";
+import type { Lang } from "@/types";
 
 interface Props {
   lang: Lang;
@@ -21,24 +18,7 @@ const { lang, overlay } = Astro.props;
 const ui = UI[lang];
 const items = getNavigation(lang);
 const labels = { menu: ui.menu, close: ui.close, mainNav: ui.mainNav, brand: ui.brand, country: ui.country };
-
-const [leaders, documents] = await Promise.all([getCollection("leaders"), getAllDocuments()]);
-
-const entries: SearchEntry[] = [
-  ...leaders.map((leader) => ({
-    title: leader.data.name,
-    kind: `${ui.search.profile} · ${leader.data.office[lang]}`,
-    text: leader.data.summary[lang],
-    href: leaderPath(leader.id, lang),
-  })),
-  ...items.map((item) => ({ title: item.label, kind: ui.search.page, href: item.href })),
-  ...documents.map((document) => ({
-    title: document.data.title[lang],
-    kind: CATEGORY_LABELS[document.data.category][lang],
-    text: document.data.summary[lang],
-    href: documentPath(document.id, lang),
-  })),
-];
+const searchIndexUrl = withBase(`/search-${lang}.json`);
 
 const languages: Lang[] = ["id", "en"];
 const currentPath = Astro.url.pathname;
@@ -63,15 +43,17 @@ const currentPath = Astro.url.pathname;
         src={garuda}
         alt=""
         height={96}
+        format="webp"
         class="h-10 w-auto"
         loading="eager"
+        decoding="sync"
       />
       <span class="caps text-[0.625rem] whitespace-nowrap sm:text-[0.6875rem]">{ui.brand}</span>
       <span class="sr-only">{ui.country}</span>
     </a>
 
     <div class="-mr-2 flex items-center justify-end sm:gap-2">
-      <SearchDialog client:idle={{ timeout: 500 }} entries={entries} labels={ui.search} closeLabel={ui.close} />
+      <SearchDialog client:idle={{ timeout: 500 }} indexUrl={searchIndexUrl} labels={ui.search} closeLabel={ui.close} />
       <nav aria-label={ui.language} class="flex">
         {
           languages.map((code) => (

@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import Administration from "@/components/sections/Administration.astro";
 import BriefingRoom from "@/components/sections/BriefingRoom.astro";
 import FeaturedNews from "@/components/sections/FeaturedNews.astro";
@@ -6,7 +7,8 @@ import Gallery from "@/components/sections/Gallery.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Priorities from "@/components/sections/Priorities.astro";
 import Statement from "@/components/sections/Statement.astro";
-import { UI } from "@/data/ui";
+import { getPhoto } from "@/data/photos";
+import { homePath, UI } from "@/data/ui";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Lang } from "@/types";
 
@@ -16,9 +18,28 @@ interface Props {
 
 const { lang } = Astro.props;
 const ui = UI[lang];
+const heroPhoto = await getPhoto("istana-merdeka");
+const ogImage = await getImage({ src: heroPhoto.data.src, width: 1200, format: "webp" });
+const siteOrigin = Astro.site ?? new URL("https://kabinetmerahputih.web.id");
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: `${ui.brand} ${ui.country}`,
+  description: ui.hero.text,
+  url: new URL(homePath(lang), siteOrigin).href,
+  inLanguage: lang,
+});
 ---
 
-<BaseLayout title={`${ui.brand} ${ui.country}`} description={ui.hero.text} lang={lang} overlayHeader>
+<BaseLayout
+  title={`${ui.brand} ${ui.country}`}
+  description={ui.hero.text}
+  lang={lang}
+  overlayHeader
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
   <Hero lang={lang} />
   <Statement lang={lang} />
   <FeaturedNews lang={lang} />

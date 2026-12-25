@@ -1,0 +1,46 @@
+name: Verify PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint (oxlint + anti-slop)
+        run: pnpm lint
+      - name: Typecheck (astro check + tsc)
+        run: |
+          pnpm check
+          pnpm exec tsc --noEmit
+      - name: Build production bundle
+        run: pnpm build
+      - name: Verify production artifacts
+        run: |
+          test -f dist/404.html
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/CNAME
+          test -f dist/site.webmanifest
+          test -f dist/search-id.json
+          test -f dist/search-en.json
+          grep -q 'https://kabinetmerahputih.web.id/' dist/index.html
+          grep -q 'rel="canonical"' dist/index.html
+          grep -q 'hreflang="en"' dist/index.html
+          ! grep -q 'content="noindex"' dist/index.html
+          grep -q 'content="noindex"' dist/404.html

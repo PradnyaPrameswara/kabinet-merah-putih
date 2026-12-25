@@ -1,7 +1,7 @@
 import type { Lang } from "@/types";
 import { localePath, stripBase, withBase } from "@/data/ui";
 
-const PAGE_PATHS = {
+export const PAGE_PATHS = {
   administration: { id: "/administrasi/", en: "/en/administration/" },
   news: { id: "/berita/", en: "/en/news/" },
   actions: { id: "/kinerja/", en: "/en/actions/" },

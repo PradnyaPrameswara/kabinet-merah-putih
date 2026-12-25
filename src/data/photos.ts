@@ -6,7 +6,7 @@ type Photo = CollectionEntry<"photos">;
 
 export async function optimizePhoto(photo: Photo, lang: Lang, widths: number[]): Promise<OptimizedImage> {
   const { src, alt } = photo.data;
-  const image = await getImage({ src, widths });
+  const image = await getImage({ src, widths, format: "webp" });
 
   return { src: image.src, srcSet: image.srcSet.attribute, width: src.width, height: src.height, alt: alt[lang] };
 }
